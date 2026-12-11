@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosmostic · Propuesta D · Núcleo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: preciso, nocturno, tecnológico y humano
+   IDEA: la red de Kosmostic vista desde el espacio, un núcleo que conecta todo
+   PICTURE: esfera 3D de nodos, anillos y señales sobre un cielo de nodos
+   COLOUR and TYPE: noche #030a16, azul #15265a, cian #00cdec; Space Grotesk + Inter
+   LAYOUT: portada 100vh con la esfera al centro; bandas oscuras y una clara para el equipo */
+:root{--night:#030a16;--deep:#05111d;--card:#0b1e30;--navy:#15265a;--cyan:#00cdec;--ice:#b0f9ff;--ink:#e3e8f7;--soft:#aeb8d6;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;color:#fff;text-wrap:balance}
+p{margin:0}
+a{color:var(--cyan);text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font-weight:600;font-size:16px;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.main{background:var(--cyan);color:#03121c}
+.btn.ghost{border:1px solid rgba(255,255,255,.28);color:#fff}
+.kick{font-size:13px;font-weight:600;letter-spacing:1.2px;color:var(--cyan)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(3,10,22,.86);backdrop-filter:blur(10px);border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1240px;margin:0 auto}
+.bar img{height:40px;width:auto}
+nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav a{color:#c9d2ec}nav a:hover{color:#fff}
+.bar .btn{min-height:44px;padding:0 18px;font-size:14px}
+
+/* hero con scroll */
+.pin{position:relative;height:420vh;background:radial-gradient(120% 90% at 50% 45%,#0a2440 0%,#05111d 45%,#020711 100%)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#space{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,72px);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:0 24px}
+.tag{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid rgba(0,205,236,.35);color:var(--ice);font-size:13px;font-weight:600;letter-spacing:.6px;background:rgba(3,10,22,.5)}
+.intro p{font-family:'Space Grotesk';font-size:clamp(20px,2.4vw,28px);color:#fff}
+.scroll-hint{position:relative;width:22px;height:34px;border:1.5px solid rgba(255,255,255,.35);border-radius:12px}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--cyan);animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.copy{position:absolute;left:max(24px,calc((100vw - 1240px)/2 + 24px));top:50%;transform:translateY(-50%);width:min(560px,46vw);display:flex;flex-direction:column;gap:18px;pointer-events:none}
+.copy a,.copy .ctas{pointer-events:auto}
+.copy h1{font-size:clamp(36px,4.4vw,64px);line-height:1.02;letter-spacing:-1.5px}
+.copy h1 em{font-style:normal;color:var(--cyan)}
+.copy .lead{color:#c9d2ec;font-size:clamp(15px,1.3vw,18px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.hs{padding:14px 14px;border-radius:14px;background:rgba(11,30,48,.72);border:1px solid rgba(0,205,236,.22);backdrop-filter:blur(6px)}
+.hs b{display:block;font-family:'Space Grotesk';font-size:clamp(22px,2.2vw,30px);color:#fff;line-height:1.1}
+.hs span{font-size:12.5px;color:var(--soft);line-height:1.3;display:block}
+.gcap{position:absolute;right:max(24px,calc((100vw - 1240px)/2 + 24px));bottom:clamp(24px,6vh,56px);width:min(420px,36vw);text-align:right;color:#c9d2ec;font-size:15px}
+.gcap b{display:block;font-family:'Space Grotesk';color:#fff;font-size:20px;margin-bottom:4px}
+.bar-p{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.06)}
+.bar-p i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00cdec,#b0f9ff)}
+[data-r]{opacity:0;will-change:opacity,transform}
+.team-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.faces{display:flex}
+.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #05111d;margin-left:-10px}
+.faces img:first-child{margin-left:0}
+.team-strip small{font-size:14px;color:#c9d2ec;text-align:left;line-height:1.4}
+.team-strip small b{color:#fff;display:block}
+
+section.band{padding:clamp(64px,9vw,110px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px}
+.head h2{font-size:clamp(30px,4vw,48px);line-height:1.06;letter-spacing:-1px;max-width:680px;margin-top:12px}
+.head p{max-width:400px;color:var(--soft)}
+
+/* services */
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.gtop{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.gico{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),#024d74);display:grid;place-items:center;flex:none}
+.gtop b{display:block;font-size:13px;letter-spacing:1.2px;color:var(--cyan)}
+.gtop span{font-size:15px;color:var(--soft)}
+.svc{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:14px;background:var(--deep);border:1px solid rgba(255,255,255,.05);margin-top:10px;color:var(--ink);transition:border-color .2s,transform .2s}
+.svc:hover{border-color:rgba(0,205,236,.55);transform:translateX(3px)}
+.sico{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(0,205,236,.12);border:1px solid rgba(0,205,236,.3);display:grid;place-items:center}
+.svc strong{font-family:'Space Grotesk';font-size:17px;color:#fff;display:block;line-height:1.2}
+.svc small{font-size:13.5px;color:var(--soft)}
+
+/* team */
+.team{background:#f3f6fb;color:#0e1630}
+.team h2{color:#0e1630}
+.team .head p{color:#4a5578}
+.team .kick{color:#00799a}
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.person{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4.2;background:var(--navy)}
+.person img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.person:hover img{transform:scale(1.06)}
+.person::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(3,10,22,.92))}
+.person div{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:#fff}
+.person b{font-family:'Space Grotesk';font-size:21px;display:block}
+.person span{font-size:13px;font-weight:600;color:var(--cyan);display:block;line-height:1.3}
+.person p{font-size:13.5px;line-height:1.45;color:#e3e8f7;margin-top:6px}
+.office{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:20px;background:#fff;border:1px solid #e1e6f2;border-radius:20px;padding:18px 22px}
+.office img{width:140px;height:92px;border-radius:12px;object-fit:cover;object-position:center 32%}
+.office p{flex:1 1 320px;color:#24305a}
+
+/* video + quotes */
+.video{position:relative;display:block;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,22,.05) 35%,rgba(3,10,22,.85))}
+.play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,205,236,.6)}100%{box-shadow:0 0 0 26px rgba(0,205,236,0)}}
+.vcap{position:absolute;z-index:1;left:24px;bottom:20px;color:#fff;font-family:'Space Grotesk';font-size:clamp(18px,2.2vw,24px);font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.quote .m{font-family:'Space Grotesk';font-size:40px;font-weight:700;color:var(--cyan);line-height:1}
+.quote blockquote{margin:16px 0;color:var(--ink)}
+.quote cite{font-style:normal;font-size:14px;color:var(--soft)}
+.quote cite b{display:block;color:#fff;font-size:16px}
+
+/* presence + contact */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px;color:#fff}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.chip.home i{background:var(--ice);box-shadow:0 0 12px var(--ice)}
+.awards{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;color:#c9d2ec;font-family:'Space Grotesk';font-weight:600}
+.contact{border-radius:28px;background:linear-gradient(135deg,#15265a,#0b1e30);border:1px solid rgba(0,205,236,.25);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1px}
+.contact p{color:#c9d2ec;margin-top:14px}
+.chan{display:flex;flex-direction:column;gap:12px}
+.chan a.btn{justify-content:space-between;min-height:60px}
+.chan small{color:#c9d2ec;font-size:14px;line-height:1.7}
+.chan small a{color:#fff}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer img{height:34px;width:auto}
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1e8e4e;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){nav{display:none}.groups{grid-template-columns:minmax(0,1fr)}.people{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.quotes{grid-template-columns:minmax(0,1fr)}.people{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.person p{display:none}}
+@media(max-width:760px){.copy{left:18px;right:18px;width:auto;top:auto;bottom:22px;transform:none;gap:12px}.copy h1{font-size:clamp(28px,8vw,36px)}.copy .lead{font-size:14.5px}.copy .kick{display:none}.ctas .btn{min-height:46px;padding:0 16px;font-size:14.5px}.hstats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.hs{padding:9px 8px}.hs b{font-size:19px}.copy{bottom:88px!important}.hs span{font-size:11px}.copy .team-strip{display:none}.gcap{display:none}.tag{font-size:11px;letter-spacing:.3px}}
+.rm .pin{height:100svh}.rm [data-r]{opacity:1!important;transform:none!important}
+
+.center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:32px}
+.center h2,.pasos h2,.faqsec h2{font-size:clamp(30px,4vw,48px);line-height:1.06;letter-spacing:-1px;max-width:760px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+.tab{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.tab:hover{border-color:rgba(0,205,236,.5)}
+.tab[aria-selected="true"]{background:var(--cyan);border-color:var(--cyan);color:#03121c}
+.tpanel{border-radius:26px;background:linear-gradient(160deg,#0b1e30,#071526);border:1px solid rgba(0,205,236,.18);padding:clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;gap:40px}
+.tpanel.sw{animation:tfade .45s ease}
+@keyframes tfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tcol{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.tcol h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.6px}
+.tcol p{font-size:17px;color:var(--soft);margin:0}
+.ideal{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ideal b{font-size:13px;color:var(--soft)}
+.ideal span{padding:6px 12px;border-radius:999px;background:rgba(0,205,236,.1);font-size:14px;font-weight:600;color:var(--ice)}
+.tcol .btn{align-self:flex-start}
+.feat{display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);font-size:15.5px;line-height:1.5;color:var(--ink)}
+.feat svg{flex:none;margin-top:1px}
+
+.pasos h2{margin-bottom:40px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.steps li{padding:28px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:12px;position:relative}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:50px;right:-21px;width:22px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--cyan);color:#03121c;font-weight:800;display:grid;place-items:center;box-shadow:0 0 24px rgba(0,205,236,.45)}
+.steps h3{font-size:20px}.steps p{margin:0;font-size:15px;color:#c9d2ec}
+.nos{position:relative;overflow:hidden}
+.nos::before{content:"";position:absolute;left:50%;top:-30%;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(circle,rgba(0,205,236,.12),transparent 60%);pointer-events:none}
+.purpose{position:relative;text-align:center;max-width:900px;margin:0 auto 48px}
+.purpose .big{font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:-1.5px;color:#fff;margin:14px 0 0;font-weight:700;text-wrap:balance}
+.purpose .big em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mvv{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mv{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.mvi{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),#024d74);display:grid;place-items:center;color:#03121c}
+.mv h3{font-size:24px}.mv p{margin:0;color:var(--soft)}
+.mv .hl{color:#fff;font-weight:600;border-left:3px solid var(--cyan);padding-left:14px}
+.value{position:relative;margin-top:20px;border-radius:22px;padding:32px;background:linear-gradient(120deg,rgba(0,205,236,.16),rgba(21,38,90,.5));border:1px solid rgba(0,205,236,.3)}
+.value p{margin:10px 0 0;font-size:clamp(18px,2vw,22px);line-height:1.5;color:#fff}
+.value b{color:var(--ice)}
+.crewsec{background:#071828;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.crewgrid{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.office2{flex:1 1 420px;min-width:0;min-height:560px;margin:0;border-radius:24px;position:relative;overflow:hidden;border:1px solid rgba(0,205,236,.25)}
+.office2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform 1.2s ease}
+.office2:hover img{transform:scale(1.04)}
+.office2 figcaption{position:absolute;left:16px;right:16px;bottom:16px;padding:14px 18px;border-radius:16px;background:rgba(5,17,29,.82);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#fff;font-weight:700}
+.office2 figcaption span+span{color:var(--ice);font-size:14px;font-weight:500}
+.crewlist{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.crew{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:18px;background:#0b1e30;border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.crew:hover{transform:translateX(6px);border-color:rgba(0,205,236,.45)}
+.crew img{width:68px;height:68px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--cyan)}
+.crew>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.crew b{font-family:'Space Grotesk',Arial,sans-serif;font-size:19px;color:#fff}
+.crew b em{font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:600;font-size:13px;color:var(--cyan);margin-left:6px}
+.crew>span>span{font-size:14.5px;line-height:1.5;color:var(--soft)}
+.awards{display:flex;flex-wrap:wrap;gap:8px}
+.awards span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--ice)}
+.stars{color:#f5a524;font-size:18px;letter-spacing:2px}
+.quote figcaption{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.quote figcaption b{display:block;color:#fff;font-size:15.5px}
+.ini{width:46px;height:46px;border-radius:50%;background:rgba(0,205,236,.15);color:var(--ice);font-weight:800;display:grid;place-items:center;flex:none}
+.greviews{margin:20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.greviews .g{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 24px/1 Arial,sans-serif;color:#4285f4;flex:none}
+.greviews div{flex:1 1 240px;display:flex;flex-direction:column}
+.greviews div b{color:#fff}.greviews div span{font-size:14.5px;color:var(--soft)}
+.narrow{max-width:900px}
+.faqsec h2{text-align:center;margin:0 auto 28px}
+.faqs{display:flex;flex-direction:column;gap:10px}
+.fq{border-radius:16px;border:1px solid var(--line);background:var(--card);transition:border-color .2s}
+.fq.open{border-color:rgba(0,205,236,.4)}
+.fq button{width:100%;min-height:60px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:transparent;border:0;font:inherit;font-weight:700;font-size:16.5px;color:#fff;text-align:left;cursor:pointer}
+.fq button i{font-style:normal;font-size:22px;color:var(--cyan);transition:transform .3s}
+.fq.open button i{transform:rotate(45deg)}
+.fq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.fq.open .ans{grid-template-rows:1fr}
+.fq .ans>div{overflow:hidden}
+.fq .ans p{margin:0;padding:0 20px 14px;font-size:15.5px;color:var(--soft)}
+.fq .fa>:last-child{padding-bottom:20px}
+.fq .ans ul{margin:0;padding:0 20px 14px 40px;font-size:15.5px;color:var(--soft)}
+.fq .ans li{margin:2px 0}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}.mvv{grid-template-columns:minmax(0,1fr)}.office2{min-height:380px}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.tab{min-height:40px;padding:0 14px;font-size:13.5px}.mv,.value{padding:24px}.office2{min-height:300px}}
+
+/* ===== secciones claras ===== */
+.light,.lightwrap{background:#fff;color:#24305a}
+.lightwrap .kp{padding-bottom:clamp(64px,9vw,110px)}
+.light .kick{color:#00799a}
+.light h2,.light h3{color:#0e1630}
+.light .head p{color:#4a5578}
+.light .tab{background:#fff;border-color:#e1e6f2;color:#24305a}
+.light .tab:hover{border-color:#15265a}
+.light .tab[aria-selected="true"]{background:#15265a;border-color:#15265a;color:#fff}
+.light .tpanel{background:#f6f8fc;border-color:#e6e9f2}
+.light .tcol p{color:#4a5578}
+.light .ideal b{color:#4a5578}
+.light .ideal span{background:#e6fafe;color:#024d74}
+.light .feat{background:#fff;border-color:#e6e9f2;color:#24305a}
+.light .feat svg{stroke:#00a5d2}
+.light.nos::before{background:radial-gradient(circle,rgba(0,205,236,.10),transparent 60%)}
+.light .purpose .big{color:#0e1630}
+.light .purpose .big em{background:linear-gradient(90deg,#00a5d2,#15265a);-webkit-background-clip:text;background-clip:text}
+.light .mv{background:#f6f8fc;border-color:#e6e9f2}
+.light .mv p{color:#4a5578}
+.light .mv .hl{color:#0e1630;border-color:#00a5d2}
+.light .value{background:linear-gradient(120deg,#15265a,#030a16);border-color:#15265a}
+.light .value .kick{color:var(--cyan)}
+.light .awards span{background:#fff;border-color:#e6e9f2;color:#24305a}
+.light .quote{background:#fff;border-color:#e6e9f2;box-shadow:0 10px 30px rgba(14,22,48,.06)}
+.light .quote blockquote{color:#24305a}
+.light .quote figcaption{color:#4a5578}
+.light .quote figcaption b{color:#0e1630}
+.light .ini{background:#e6fafe;color:#024d74}
+.light .video{border-color:#e6e9f2}
+.pasos,.crewsec,.faqsec{background:var(--night)}
+.crewsec{border:0}
+
+/* ===== contacto (estilo B) ===== */
+.ct{background:#f4f6fa;color:#24305a;border-top:1px solid #e6e9f2}
+.ctw{padding-top:88px;padding-bottom:104px;display:flex;flex-wrap:wrap;gap:44px}
+.ct-l{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.ct h2{font-size:clamp(30px,4vw,46px);letter-spacing:-1px;line-height:1.1;color:#0e1630}
+.ct-lead{margin:0;font-size:17px;color:#4a5578}
+.ct-wa{display:flex;flex-direction:column;gap:2px;padding:18px 20px;border-radius:16px;background:#1e8e4e;color:#fff;transition:transform .2s,filter .2s}
+.ct-wa:hover,.ct-ceo:hover{transform:translateY(-2px)}.ct-wa:hover{filter:brightness(1.06)}
+.ct-faces{display:flex;margin-bottom:6px}
+.ct-faces img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:3px solid #1e8e4e;margin-left:-12px;position:relative}
+.ct-faces img:first-child{margin-left:0}
+.ct-wa small{font-size:13px;font-weight:700;opacity:.9}
+.ct-wa b{font-size:18px;font-weight:800}
+.ct-ceo{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid #e6e9f2;color:#0e1630;transition:transform .2s,border-color .2s}
+.ct-ceo:hover{border-color:#00a5d2}
+.ct-ceo img,.ct-ic{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover}
+.ct-ic{display:grid;place-items:center;background:#15265a;color:var(--cyan)}
+.ct-ceo span{display:flex;flex-direction:column;gap:2px}
+.ct-ceo small{font-size:13px;font-weight:700;color:#4a5578}
+.ct-ceo b{font-size:18px;font-weight:800}
+.ct-info{margin:0;font-size:15px;color:#4a5578}
+.ct-form{flex:1 1 520px;min-width:0;padding:32px;border-radius:24px;background:#fff;border:1px solid #e6e9f2;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 50px rgba(14,22,48,.06)}
+.ct-row{display:flex;flex-wrap:wrap;gap:14px}
+.ct-f{flex:1 1 200px;display:flex;flex-direction:column;gap:6px}
+.ct-f label{font-size:14px;font-weight:700;color:#0e1630}
+.ct-f input,.ct-f textarea{min-height:48px;padding:12px 14px;border:1px solid #c7cfe3;border-radius:12px;font:inherit;color:#0e1630;background:#fff;transition:border-color .2s,box-shadow .2s}
+.ct-f input:focus,.ct-f textarea:focus{outline:0;border-color:#00a5d2;box-shadow:0 0 0 3px rgba(0,205,236,.2)}
+.ct-send{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--cyan);color:#05111d;font-weight:800;font-size:16px;transition:transform .2s,filter .2s}
+.ct-send:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.ct-form>.ct-f{flex:1}.ct-form textarea{flex:1;min-height:96px;resize:vertical}
+.ct-legal{margin:0;font-size:12px;color:#4a5578}
+@media(max-width:600px){.ct-form{padding:22px}.ct-wa b,.ct-ceo b{font-size:16px}}
+/* ===== industrias ===== */
+.ind{margin-top:clamp(56px,7vw,88px)}
+.ind-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.ind-h h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.6px;margin-top:10px;max-width:620px}
+.ind-h p{max-width:420px;color:#4a5578;margin:0}
+.ind-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.ind-grid .ind-c{flex:0 1 auto;padding-right:24px}
+.ind-c{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#f6f8fc;border:1px solid #e6e9f2;color:#0e1630;font-weight:600;font-size:15.5px;line-height:1.3;transition:transform .25s,border-color .25s,background .25s}
+.ind-c:hover{transform:translateY(-3px);border-color:#00a5d2;background:#fff}
+.ind-c i{width:44px;height:44px;flex:none;border-radius:12px;background:#15265a;color:var(--cyan);display:grid;place-items:center}
+.ind-c svg{width:22px;height:22px}
+/* ===== respaldo ===== */
+.resp{margin-top:clamp(56px,7vw,88px)}
+.resp-g{margin-top:22px}
+.resp-g h3{font-size:15px;font-family:Inter,Arial,sans-serif;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4a5578;margin-bottom:14px}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.logo{height:130px;border-radius:18px;background:#fff;border:1px solid #e6e9f2;display:grid;place-items:center;padding:18px 22px;box-shadow:0 10px 30px rgba(14,22,48,.05);transition:transform .25s,box-shadow .25s}
+.logo:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(14,22,48,.1)}
+.logo img{max-width:100%;max-height:94px;width:auto;height:auto;object-fit:contain}
+.logo.dk{background:#000;border-color:#000;padding:8px}
+.logo.dk img{max-height:114px}
+.logos.ev{grid-template-columns:repeat(3,minmax(0,1fr))}.resp .head h2{max-width:820px}
+.logos.ev .logo{height:150px}.logos.ev .logo img{max-height:110px}
+@media(max-width:600px){.logos,.logos.ev{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{height:104px;padding:12px}.logo img{max-height:72px}.logos.ev .logo{height:116px}.logos.ev .logo img{max-height:84px}.ind-c{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+<div class="bar">
+<a href="#inicio" aria-label="Kosmostic, inicio"><img src="img/blanco_lado.png" alt="Kosmostic"></a>
+<nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#equipo">Equipo</a><a href="#opiniones">Opiniones</a><a href="#faq">Preguntas</a><a href="#pagos">Pagos</a><a href="#contacto">Contacto</a></nav>
+<a class="btn main" href="#contacto">Asesoría gratis</a>
+</div>
+</header>
+
+<section class="pin" id="inicio">
+<div class="stage">
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="intro" data-out=".03,.12"><span class="tag">+15 AÑOS · HECHO EN MANIZALES · 6 PAÍSES</span><p>Desliza para conocer la red</p><span class="scroll-hint" aria-hidden="true"></span></div>
+<div class="copy">
+<span class="kick" data-r=".12,.22">TE ATIENDO YA · TE SOLUCIONO YA</span>
+<h1 data-r=".14,.26">Conectamos tu empresa <em>con el mundo.</em></h1>
+<p class="lead" data-r=".18,.3">Telefonía IP, troncales SIP, números virtuales, mensajería masiva y omnicanalidad, con un equipo humano que responde 24/7.</p>
+<div class="ctas" data-r=".22,.34"><a class="btn main" href="#contacto">Agenda tu asesoría sin costo</a><a class="btn ghost" href="#servicios">Ver servicios</a></div>
+<div class="hstats">
+<div class="hs" data-r=".36,.44"><b>+15</b><span>años de experiencia</span></div>
+<div class="hs" data-r=".4,.48"><b>1.256</b><span>clientes atendidos</span></div>
+<div class="hs" data-r=".56,.64"><b>6</b><span>países con clientes</span></div>
+<div class="hs" data-r=".6,.68"><b>24/7</b><span>soporte humano</span></div>
+</div>
+<div class="team-strip" data-r=".72,.82"><div class="faces"><img src="img/face-oscar.jpg" alt="Oscar"><img src="img/face-simon.jpg" alt="Simon"><img src="img/face-pilar.jpg" alt="Pilar"><img src="img/face-juliana.jpg" alt="Juliana"><img src="img/face-salome.jpg" alt="Salomé"></div><small><b>Oscar, Simon, Pilar, Juliana y Salomé</b>Personas reales te atienden desde Manizales</small></div>
+</div>
+<div class="gcap" data-r=".58,.68"><b>Desde Manizales hacia el mundo</b>Clientes en Colombia, Estados Unidos, España, México, Chile y Perú.</div>
+</div>
+</section>
+
+<section class="band light" id="servicios"><div class="wrap">
+<div class="center rv"><span class="kick">SERVICIOS</span><h2>Elige lo que necesitas. Todo funciona junto.</h2></div>
+<div class="tabs" role="tablist" aria-label="Servicios" id="tabs"></div>
+<div class="tpanel" role="tabpanel" id="tpanel"></div>
+<div class="ind" id="industrias">
+<div class="ind-h rv"><div><span class="kick">INDUSTRIAS</span><h3>Industrias que confían en Kosmostic</h3></div><p>Acompañamos operaciones de comunicación en sectores muy distintos, cada uno con sus propios retos.</p></div>
+<div class="ind-grid">
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></i>BPO</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></i>BPO &amp; contact center</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Call center</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2M21 15a2 2 0 0 1-2 2h-1v-5h3zM3 15a2 2 0 0 0 2 2h1v-5H3zM19 17v1a3 3 0 0 1-3 3h-3"/></svg></i>Contact center</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-5-3.5-9-7-9-11a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4-4 7.5-9 11z"/></svg></i>Servicios funerarios</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></i>Servicios y TI</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></i>Desarrollo de servicios informáticos</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 6-6M15 8h5v5"/></svg></i>Consultoría de gestión</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg></i>Telecomunicaciones inalámbricas</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M16 12.5h2M2.5 10h19M6 3.5h12"/></svg></i>Cobranzas</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8.5" width="20" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></svg></i>Productos farmacéuticos</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></i>Transporte y movilidad</div>
+<div class="ind-c rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21V10l6 4V10l6 4V4h4l1 17zM2 21h20"/></svg></i>Industria manufacturera</div>
+</div>
+</div>
+</div></section>
+
+<section class="band pasos" id="pasos"><div class="wrap">
+<h2 class="rv">Empezar es así de simple</h2>
+<ol class="steps">
+<li class="rv"><span class="n">1</span><h3>Asesoría gratis</h3><p>Escuchamos tu operación y te proponemos la solución.</p></li>
+<li class="rv"><span class="n">2</span><h3>Demo sin costo</h3><p>Pruebas el servicio antes de comprometerte.</p></li>
+<li class="rv"><span class="n">3</span><h3>Activación</h3><p>Configuramos y probamos la calidad en minutos.</p></li>
+<li class="rv"><span class="n">4</span><h3>Acompañamiento 24/7</h3><p>Soporte humano y pago por consumo.</p></li>
+</ol>
+</div></section>
+
+<section class="band nos light" id="nosotros"><div class="wrap">
+<div class="purpose rv"><span class="kick">NUESTRO PROPÓSITO</span><p class="big">Un universo de comunicaciones para <em>conectar y transformar</em></p></div>
+<div class="mvv">
+<article class="mv rv"><span class="mvi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><h3>Nuestra Misión</h3><p>Ser el aliado tecnológico que garantiza que tu empresa nunca deje de comunicarse. Ofrecemos soluciones de telefonía IP y servicios en la nube con tecnología de vanguardia, pero lo que realmente nos diferencia es nuestro compromiso con la respuesta inmediata y el soporte experto. Porque sabemos que en los negocios, cada minuto sin comunicación es una oportunidad perdida.</p><p class="hl">No somos un simple proveedor. Somos tu respaldo operativo.</p></article>
+<article class="mv rv"><span class="mvi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Nuestra Visión</h3><p>Ser el referente en telecomunicaciones y servicios en la nube. No solo adoptamos tecnologías emergentes; las integramos para optimizar las comunicaciones y la operación de nuestros clientes. Buscamos ser reconocidos por la calidad de nuestro servicio, nuestra eficiencia operativa y nuestra capacidad de generar alianzas estratégicas que agreguen valor real.</p><p class="hl">Nuestro crecimiento está ligado al éxito de quienes confían en nosotros.</p></article>
+</div>
+<div class="value rv"><span class="kick">NUESTRA PROPUESTA DE VALOR</span><p>Conectamos <b>disponibilidad</b>, <b>continuidad</b> y <b>transparencia operativa</b> con experticia de sentido humano, garantizando <b>atención inmediata</b> cuando más lo necesitas.</p></div>
+</div></section>
+
+<section class="band crewsec" id="equipo"><div class="wrap">
+<div class="head rv"><div><span class="kick">LA TRIPULACIÓN DETRÁS DE TU RED</span><h2>Conoce a las personas que responden cuando llamas</h2></div><p>El mismo equipo que diseña tu solución es el que te atiende, con nombre propio y respuesta inmediata.</p></div>
+<div class="crewgrid">
+<figure class="office2 rv"><img src="img/team-full.jpg" alt="Equipo de Kosmostic en su oficina de Manizales"><figcaption><span>Oficina Torres Panorama · Manizales</span><span>+15 años · 1.256 clientes</span></figcaption></figure>
+<div class="crewlist"><div class="crew rv"><img src="img/face-oscar.jpg" alt="Oscar, CEO"><span><b>Oscar <em>CEO</em></b><span>Lidera Kosmostic y acompaña personalmente las cuentas corporativas.</span></span></div><div class="crew rv"><img src="img/face-simon.jpg" alt="Simon, CTO"><span><b>Simon <em>CTO</em></b><span>Diseña y supervisa la infraestructura de voz y mensajería.</span></span></div><div class="crew rv"><img src="img/face-pilar.jpg" alt="Pilar, Directora Comercial"><span><b>Pilar <em>Directora Comercial</em></b><span>Te asesora para elegir la solución que tu operación necesita.</span></span></div><div class="crew rv"><img src="img/face-juliana.jpg" alt="Juliana, Directora Administrativa"><span><b>Juliana <em>Directora Administrativa</em></b><span>Contratos, facturación y pagos, claros y a tiempo.</span></span></div><div class="crew rv"><img src="img/face-salome.jpg" alt="Salomé, Administradora de infraestructura junior"><span><b>Salomé <em>Administradora de infraestructura junior</em></b><span>Configura, monitorea y da soporte a tu servicio.</span></span></div></div>
+</div>
+</div></section>
+
+<section class="band light" id="opiniones"><div class="wrap">
+<div class="head rv"><div><span class="kick">LO QUE DICEN DE NOSOTROS</span><h2>95% de nuestros clientes nos recomiendan</h2></div></div>
+<div class="quotes">
+<figure class="quote rv" style="margin:0"><div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Gracias a su asesoría en CRM, aumentamos nuestras ventas un 30% en solo 6 meses. El equipo no solo configuró el sistema, sino que nos enseñó a aprovecharlo al máximo.”</blockquote><figcaption><span class="ini">LA</span><span><b>Laura Andrade</b>Directora Comercial · Ensalud Bienestar</span></figcaption></figure>
+<figure class="quote rv" style="margin:0"><div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“La implementación omnicanal transformó completamente nuestra atención al cliente. Nuestros tiempos de respuesta se redujeron a la mitad.”</blockquote><figcaption><span class="ini">AA</span><span><b>Alberto Arango</b>Gerente Comercial · Zentria</span></figcaption></figure>
+</div>
+<div class="gwidget rv" id="greviews" hidden></div>
+
+<a class="video rv" href="https://www.youtube.com/watch?v=lOLaKFbm-lE" aria-label="Ver el video de Kosmostic en YouTube"><img src="img/team-wide.jpg" alt=""><span class="play"><svg width="32" height="32" viewBox="0 0 24 24" fill="#03121c" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vcap">Kosmostic · Te atiendo YA, te soluciono YA</span></a>
+<div class="resp" id="respaldo">
+<div class="head rv" style="margin-bottom:8px"><div><span class="kick">RESPALDO Y PRESENCIA</span><h2>Nos respaldan y nos ves en los grandes eventos del sector</h2></div><p>Programas y entidades que avalan nuestro crecimiento, y congresos internacionales de telecomunicaciones donde participamos.</p></div>
+<div class="resp-g"><h3 class="rv">Entidades y programas que nos respaldan</h3>
+<div class="logos">
+<div class="logo rv"><img src="img/logos/mzl.png" alt="Sello Hecho en Manizales del alma"></div>
+<div class="logo rv"><img src="img/logos/mega.png" alt="Generación MEGA, gestión con propósito"></div>
+<div class="logo rv"><img src="img/logos/eap.png" alt="EAP, Empresas de Alto Potencial"></div>
+<div class="logo rv"><img src="img/logos/procolombia.png" alt="ProColombia"></div>
+<div class="logo rv"><img src="img/logos/softic.png" alt="Softic"></div>
+</div></div>
+<div class="resp-g"><h3 class="rv">Eventos internacionales donde participamos</h3>
+<div class="logos ev">
+<div class="logo rv"><img src="img/logos/andicom.png" alt="ANDICOM, Congreso Internacional de TIC"></div>
+<div class="logo dk rv"><img src="img/logos/awc.png" alt="AWC, Americas Wholesale Congress"></div>
+<div class="logo rv"><img src="img/logos/itw.png" alt="ITW, International Telecoms Week"></div>
+</div></div>
+</div>
+</div></section>
+
+<section class="band faqsec" id="faq"><div class="wrap narrow">
+<h2 class="rv">Preguntas frecuentes</h2>
+<div class="faqs" id="faqs"></div>
+</div></section>
+
+<div class="lightwrap"><section class="kp" id="pagos"><style>
+.kp{max-width:1240px;margin:0 auto;padding:96px 24px 24px;color:#0E1630;font-family:inherit}
+.kp *{box-sizing:border-box}
+.kp-eb{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#00A5D2}
+.kp h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1px;margin:10px 0 12px;color:#0E1630}
+.kp-lead{font-size:17px;line-height:1.6;color:#4A5578;max-width:640px}
+.kp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-top:32px}
+.kp-card{background:#FFFFFF;border:1px solid #E6E9F2;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.kp-top{display:flex;align-items:center;gap:12px}
+.kp-ic{width:44px;height:44px;flex:none;border-radius:12px;background:#EEF6FB;display:grid;place-items:center;color:#00A5D2}
+.kp-ic svg{width:22px;height:22px}
+.kp h3{font-family:'Space Grotesk',sans-serif;font-size:19px;margin:0;color:#0E1630}
+.kp-sub{font-size:13.5px;color:#4A5578;margin:2px 0 0}
+.kp-tags{display:flex;flex-wrap:wrap;gap:6px}
+.kp-tags span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#EEF6FB;color:#0E1630}
+.kp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:12px;background:#00A5D2;color:#FFFFFF!important;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:transform .2s,filter .2s}
+.kp-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.kp-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.kp-qr{width:112px;height:112px;border-radius:12px;flex:none;background:#fff;padding:6px}
+.kp-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14px;align-items:center}
+.kp-dl dt{color:#4A5578}
+.kp-dl dd{margin:0;display:flex;align-items:center;gap:8px;justify-content:flex-end;font-weight:600;min-width:0;text-align:right}
+.kp-n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:#F4F6FA;padding:4px 8px;border-radius:8px;word-break:break-all}
+.kp-cp{flex:none;border:1px solid #E6E9F2;background:transparent;color:#00A5D2;border-radius:8px;padding:4px 8px;font:600 12px/1 inherit;cursor:pointer}
+.kp-cp.ok{background:#00A5D2;color:#FFFFFF}
+.kp-h{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;margin:22px 0 0;color:#0E1630}
+.kp-note{margin-top:18px;font-size:14px;color:#4A5578;line-height:1.6}
+.kp-note a{color:#00A5D2;font-weight:600}
+</style>
+<div class="kp-eb">Medios de pago</div>
+<h2>Paga tus servicios de forma fácil y segura</h2>
+<p class="kp-lead">Paga en línea desde Colombia o desde el exterior, o haz una transferencia a nuestras cuentas a nombre de Kosmos TIC S.A.S.</p>
+<div class="kp-grid">
+ <div class="kp-card"><div class="kp-top"><div class="kp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></div><div><h3>Pago en línea · Colombia</h3><p class="kp-sub">Pasarela segura Wompi</p></div></div>
+  <div class="kp-tags"><span>Tarjeta crédito / débito</span><span>PSE</span><span>Nequi</span><span>Bancolombia</span></div>
+  <a class="kp-btn" href="https://checkout.wompi.co/l/lg6jd7" target="_blank" rel="noopener">Pagar con Wompi →</a></div>
+ <div class="kp-card"><div class="kp-top"><div class="kp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5C9.4 18.7 8.1 15.5 8.1 12S9.4 5.3 12 2.5z"/></svg></div><div><h3>Pago internacional</h3><p class="kp-sub">Tarjeta desde cualquier país · Stripe</p></div></div>
+  <div class="kp-row"><img class="kp-qr" src="img/stripe-qr.png" alt="Código QR para pagar con Stripe"><div style="flex:1 1 160px;display:flex;flex-direction:column;gap:10px"><p class="kp-sub" style="margin:0">Escanea el código o haz clic para pagar con Visa, Mastercard, American Express, Apple Pay o Google Pay.</p><a class="kp-btn" href="https://buy.stripe.com/14A9AU9Xc2Nj2yO0m467S00" target="_blank" rel="noopener">Pagar con Stripe →</a></div></div></div>
+ <div class="kp-card"><div class="kp-top"><div class="kp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5H3zM5 10v7M9.7 10v7M14.3 10v7M19 10v7M3 20h18"/></svg></div><div><h3>Transferencia en Colombia</h3><p class="kp-sub">Titular: Kosmos TIC S.A.S. · NIT 901.781.888-1</p></div></div>
+  <p class="kp-h" style="margin-top:4px">Bancolombia · Cuenta corriente</p><dl class="kp-dl"><dt>Número</dt><dd><span class="kp-n">07000005107</span><button class="kp-cp" type="button" data-copy="07000005107">Copiar</button></dd></dl>
+  <p class="kp-h">Davivienda · Cuenta de ahorros</p><dl class="kp-dl"><dt>Número</dt><dd><span class="kp-n">108900728974</span><button class="kp-cp" type="button" data-copy="108900728974">Copiar</button></dd></dl>
+  <dl class="kp-dl"><dt>NIT</dt><dd><span class="kp-n">901781888-1</span><button class="kp-cp" type="button" data-copy="901781888-1">Copiar</button></dd></dl></div>
+ <div class="kp-card"><div class="kp-top"><div class="kp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5H3zM5 10v7M9.7 10v7M14.3 10v7M19 10v7M3 20h18"/></svg></div><div><h3>Transferencia internacional</h3><p class="kp-sub">Beneficiario: KOSMOSTIC SAS</p></div></div>
+  <p class="kp-h" style="margin-top:4px">Estados Unidos · ACH / Wire</p><dl class="kp-dl"><dt>Banco</dt><dd><span class="kp-n">Lead Bank</span></dd><dt>Cuenta</dt><dd><span class="kp-n">210900534605</span><button class="kp-cp" type="button" data-copy="210900534605">Copiar</button></dd><dt>ABA / Routing</dt><dd><span class="kp-n">101019644</span><button class="kp-cp" type="button" data-copy="101019644">Copiar</button></dd></dl>
+  <p class="kp-h">Europa · SEPA</p><dl class="kp-dl"><dt>Banco</dt><dd><span class="kp-n">Banking Circle S.A.</span></dd><dt>IBAN</dt><dd><span class="kp-n">LU64 4080 0000 4176 6788</span><button class="kp-cp" type="button" data-copy="LU644080000041766788">Copiar</button></dd></dl></div>
+</div>
+<p class="kp-note">Después de pagar, envíanos el comprobante a <a href="mailto:comercial@kosmostic.com">comercial@kosmostic.com</a> o por WhatsApp para confirmar tu servicio.</p>
+</section></div>
+<section class="ct" id="contacto"><div class="wrap ctw">
+<div class="ct-l rv">
+<h2>Agenda tu asesoría sin ningún costo</h2>
+<p class="ct-lead">Cuéntanos de tu operación y te proponemos la solución ideal.</p>
+<a class="ct-wa" href="https://wa.me/573218517170?text=Hola%20Kosmostic%2C%20quiero%20una%20asesor%C3%ADa"><span class="ct-faces"><img src="img/face-oscar.jpg" alt="Oscar" style="z-index:9"><img src="img/face-simon.jpg" alt="Simon" style="z-index:8"><img src="img/face-pilar.jpg" alt="Pilar" style="z-index:7"><img src="img/face-juliana.jpg" alt="Juliana" style="z-index:6"><img src="img/face-salome.jpg" alt="Salomé" style="z-index:5"></span><small>VENTAS Y ASESORÍAS</small><b>WhatsApp comercial · +57 321 851 7170</b></a>
+<a class="ct-ceo" href="tel:+573046456163"><img src="img/face-oscar.jpg" alt=""><span><small>CUENTAS CORPORATIVAS · CEO</small><b>Oscar Giraldo · +57 304 645 6163</b></span></a>
+<a class="ct-ceo" href="tel:+573336025041"><span class="ct-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2M21 15a2 2 0 0 1-2 2h-1v-5h3zM3 15a2 2 0 0 0 2 2h1v-5H3z"/></svg></span><span><small>SOPORTE TÉCNICO 24/7</small><b>+57 333 602 5041</b></span></a>
+<p class="ct-info">comercial@kosmostic.com · Carrera 23 # 62-16, Torres Panorama, Of. 216, Manizales</p>
+</div>
+<form class="ct-form rv" onsubmit="return false">
+<div class="ct-row"><div class="ct-f"><label for="d-name">Nombre</label><input id="d-name" type="text" autocomplete="name"></div><div class="ct-f"><label for="d-company">Empresa</label><input id="d-company" type="text" autocomplete="organization"></div></div>
+<div class="ct-row"><div class="ct-f"><label for="d-email">Email</label><input id="d-email" type="email" autocomplete="email"></div><div class="ct-f"><label for="d-phone">Celular</label><input id="d-phone" type="tel" autocomplete="tel"></div></div>
+<div class="ct-f"><label for="d-msg">¿Qué necesitas?</label><textarea id="d-msg" rows="3"></textarea></div>
+<a class="ct-send" href="https://kosmostic.bu-tic.net/forms/wtl/015a163927808390c4e90452da442ccb" target="_blank" rel="noopener">Solicitar asesoría</a>
+<p class="ct-legal">Al enviar autorizas el tratamiento de tus datos personales.</p>
+</form>
+</div></section>
+
+<footer><div class="wrap"><img src="img/blanco_lado.png" alt="Kosmostic"><span>+57 333 602 5041 · +1 305 330 4086 · Hecho en Manizales</span><span>© 2026 Kosmos TIC S.A.S.</span></div></footer>
+
+<a class="wa" href="https://wa.me/573218517170?text=Hola%20Kosmostic%2C%20quiero%20una%20asesor%C3%ADa" aria-label="Escríbenos por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></a>
+
+<script>
+{
+const CHK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00cdec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+const S=[
+ {id:'pbx',t:'PBX virtual',sh:'mi PBX virtual',k:'TELEFONÍA IP',d:'Una central telefónica completa en la nube, administrable desde el navegador y a una fracción del costo de un conmutador tradicional.',f:['IVR con mensaje de bienvenida y árbol de opciones','Extensiones con buzón de voz, horario y zona horaria','Enrutamiento por horario laboral','Grabaciones con texto a voz o tus propios audios','Música en espera y grupos de timbrado','Salas de conferencia y registro de llamadas'],c:['Pymes','Varias sedes','Equipos remotos']},
+ {id:'sip',t:'Troncal SIP',sh:'mi troncal SIP',k:'TELEFONÍA IP',d:'Conecta tu PBX a la red telefónica mundial por internet, con mejor calidad y costos hasta 80% menores.',f:['Activación en minutos','Portal web con consumo en tiempo real','Facturación por segundos o minutos','Más canales sin cableado extra','Sin cargos fijos ni capacidad mínima','Soporte técnico 24/7'],c:['Call centers','Llamadas internacionales','Empresas en crecimiento']},
+ {id:'did',t:'Número DID',sh:'mi número virtual',k:'TELEFONÍA IP',d:'Un número real de cualquier país que desvía tus llamadas a donde estés: PC, Android, iPhone o iPad.',f:['Presencia local sin oficina física','Recibe llamadas en cualquier dispositivo','Incluye Blaster Telefónico web','Carga masiva de contactos','Reportes en tiempo real','Buzón de voz'],c:['Presencia en el exterior','Ventas internacionales']},
+ {id:'call',t:'Call center',sh:'mi call center',k:'TELEFONÍA IP',d:'Servidores Issabel y Vicidial en la nube o en sitio, instalados y configurados por nuestro equipo.',f:['Marcación predictiva','Grabación de llamadas','Reportes de entrada y salida','Integración con DID, celulares y troncales','Modelo nube u on-premise','Compra modular'],c:['Call centers','Cobranza','Televentas']},
+ {id:'sms',t:'SMS masivos',sh:'enviar SMS',k:'MENSAJERÍA',d:'El canal más rápido para llegar a grandes audiencias: funciona en cualquier celular, sin internet.',f:['Miles de SMS por minuto','Más de 95% de apertura','Campañas programadas','Contactos por Excel o CSV','Grupos y usuarios por equipo','Reporte de entregados y fallidos'],c:['Citas','Cobranza','Marketing']},
+ {id:'voz',t:'Mensajes de voz',sh:'mensajes de voz',k:'MENSAJERÍA',d:'Llamadas automáticas con audio pregrabado; si nadie contesta, el mensaje queda en el buzón.',f:['97% de entrega','Audios de hasta 60 segundos','Llamadas simultáneas','Segmentación por ciudades','Programación de 8 a. m. a 8 p. m.','Capacitación de 5 minutos'],c:['Cobranza','Avisos urgentes','Eventos']},
+ {id:'email',t:'Email masivo',sh:'campañas de email',k:'MENSAJERÍA',d:'Correos personalizados y segmentados a gran escala, con automatización y análisis.',f:['Diseño de correos','Automatización de envíos','Segmentación de públicos','Análisis en tiempo real','Servidores optimizados','Soporte experto'],c:['Promociones','Boletines','Fidelización']},
+ {id:'omni',t:'Omnicanalidad',sh:'omnicanalidad',k:'EXPERIENCIA',d:'WhatsApp, chat web, email, redes sociales y telefonía en una sola plataforma para tu equipo.',f:['WhatsApp y chat web integrados','Correos centralizados','Redes sociales en el mismo panel','Telefonía IP integrada','Historial unificado por cliente','Mejores tiempos de respuesta'],c:['Contact centers','Servicio al cliente']},
+ {id:'crm',t:'Asesoría CRM',sh:'asesoría CRM',k:'EXPERIENCIA · CON BU-TIC',d:'Elegimos, configuramos y capacitamos tu CRM, y diseñamos tu estrategia de servicio al cliente.',f:['Selección y configuración de CRM','Capacitación personalizada','Optimización con métricas','Diagnóstico de procesos de atención','Medición de KPIs y NPS','Sistemas SaaS escalables'],c:['Equipos comerciales','Pymes en crecimiento']}];
+const tabs=document.getElementById('tabs'),panel=document.getElementById('tpanel');
+tabs.innerHTML=S.map((x,i)=>`<button class="tab" type="button" role="tab" id="tab-${x.id}" aria-controls="tpanel" aria-selected="${i===0}" data-i="${i}">${x.t}</button>`).join('');
+function showTab(i,anim){const x=S[i];tabs.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));panel.setAttribute('aria-labelledby','tab-'+x.id);
+ panel.innerHTML=`<div class="tcol"><span class="kick">${x.k}</span><h3>${x.t}</h3><p>${x.d}</p><div class="ideal"><b>Ideal para:</b>${x.c.map(c=>`<span>${c}</span>`).join('')}</div><a class="btn main" href="#contacto">Quiero ${x.sh}</a></div><div class="tcol" style="gap:10px">${x.f.map(f=>`<div class="feat">${CHK}<span>${f}</span></div>`).join('')}</div>`;
+ if(anim){panel.classList.remove('sw');void panel.offsetWidth;panel.classList.add('sw')}}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showTab(+b.dataset.i,true)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...tabs.querySelectorAll('.tab')];let i=bs.indexOf(document.activeElement);if(i<0)return;i=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[i].focus();showTab(i,true)});
+showTab(0,false);
+const F=[['¿Qué es la telefonía VoIP y cómo funciona?','<p>La telefonía VoIP (Voice over Internet Protocol) es una tecnología que permite realizar y recibir llamadas telefónicas a través de Internet, sin depender exclusivamente de las líneas telefónicas tradicionales. Esta solución permite reducir costos de comunicación, integrar diferentes sedes, facilitar el trabajo remoto y administrar las llamadas desde plataformas digitales.</p>'],
+['¿Qué beneficios tiene implementar telefonía IP en una empresa?','<p>Implementar telefonía IP ofrece múltiples beneficios:</p><ul><li>Reducción de costos en comunicaciones.</li><li>Mayor flexibilidad para administrar extensiones.</li><li>Posibilidad de trabajar desde diferentes ubicaciones.</li><li>Integración con sistemas empresariales.</li><li>Escalabilidad según el crecimiento de la organización.</li><li>Administración centralizada de las comunicaciones.</li></ul><p>Con Kosmostic, las empresas pueden implementar soluciones adaptadas a sus necesidades y presupuesto.</p>'],
+['¿Qué es una central telefónica virtual o PBX Cloud?','<p>Una PBX Cloud es una central telefónica alojada en la nube que permite administrar las comunicaciones de una empresa a través de Internet. Con esta tecnología es posible configurar extensiones, grupos de llamadas, horarios de atención, mensajes de bienvenida, desvíos, buzones de voz y otras funcionalidades sin necesidad de mantener una central telefónica física en las instalaciones.</p>'],
+['¿Kosmostic ofrece soluciones para call centers y contact centers?','<p>Sí. En Kosmostic ofrecemos soluciones tecnológicas para la implementación y administración de call centers y contact centers. Nuestras plataformas permiten gestionar llamadas entrantes y salientes, configurar extensiones para agentes, grabar conversaciones, generar reportes y utilizar herramientas de marcación automática, de acuerdo con las necesidades de cada operación.</p>'],
+['¿Las soluciones de Kosmostic son adecuadas para pequeñas y medianas empresas?','<p>Por supuesto. Nuestras soluciones están diseñadas para adaptarse a empresas de diferentes tamaños, incluyendo pymes, empresas en crecimiento, grandes organizaciones y operaciones de atención telefónica.</p>'],
+['¿Por qué elegir a Kosmostic?','<p>En Kosmostic entendemos que las comunicaciones son fundamentales para el funcionamiento de cualquier empresa.</p><p>Contamos con experiencia en el sector de las telecomunicaciones, conocimiento especializado en soluciones VoIP y un enfoque orientado a brindar atención oportuna, soporte técnico y soluciones adaptadas a cada organización.</p>'],
+['¿Es posible conservar los números telefónicos actuales al migrar a VoIP?','<p>En muchos casos es posible conservar los números telefónicos existentes, dependiendo del operador, la disponibilidad del servicio de portabilidad y las condiciones técnicas y regulatorias aplicables. Nuestro equipo puede evaluar cada caso y orientar el proceso de migración.</p>'],
+['¿Qué son las troncales SIP?','<p>Las troncales SIP son conexiones de comunicación basadas en el protocolo SIP que permiten conectar una central telefónica IP con la red telefónica pública. Son utilizadas por empresas y call centers para gestionar llamadas entrantes y salientes de manera flexible y escalable.</p>'],
+['¿Cuánto cuesta implementar una solución de telefonía IP?','<p>El costo depende de factores como el número de extensiones, destinos, usuarios, canales de comunicación, funcionalidades requeridas, infraestructura y modalidad de implementación. En Kosmostic analizamos las necesidades de cada organización para presentar una propuesta técnica y comercial ajustada a sus objetivos.</p>'],
+['¿Kosmostic ofrece soporte técnico?','<p>Sí. Nuestro enfoque incluye acompañamiento y soporte técnico especializado para ayudar a mantener la continuidad de las comunicaciones y atender los requerimientos de nuestros clientes. Nuestro equipo responde 24/7 por WhatsApp y teléfono.</p>'],
+['¿Qué necesito para empezar?','Una conexión a internet y un teléfono IP, un softphone en tu computador o la app en tu celular. Nosotros configuramos todo lo demás.'],
+['¿Cuánto internet consume una llamada?','Alrededor de 48 kbps por llamada simultánea, por lo que funciona con la conexión que ya tienes.'],
+['¿Hay costos de instalación o cargos fijos?','No. No cobramos instalación y en troncal SIP pagas solo por el consumo real.'],
+['¿Puedo tener un número de otro país?','Sí. Con un número virtual DID tienes presencia local en el país que elijas, sin oficina física.'],
+['¿Puedo conservar mi conmutador actual?','Sí. Tu PBX y tus equipos de red se integran con nuestra troncal SIP sin reemplazar infraestructura.']].map(f=>[f[0],f[1].charAt(0)==='<'?f[1]:'<p>'+f[1]+'</p>']);
+const faqs=document.getElementById('faqs');
+faqs.innerHTML=F.map((f,i)=>`<div class="fq${i===0?' open':''}"><button type="button" aria-expanded="${i===0}" aria-controls="fa${i}"><span>${f[0]}</span><i aria-hidden="true">+</i></button><div class="ans" id="fa${i}"><div class="fa">${f[1]}</div></div></div>`).join('');
+faqs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=b.parentElement,op=!it.classList.contains('open');faqs.querySelectorAll('.fq').forEach(q=>{q.classList.remove('open');q.querySelector('button').setAttribute('aria-expanded','false')});if(op){it.classList.add('open');b.setAttribute('aria-expanded','true')}});
+
+// header + reveal
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ===== esfera 3D con scroll =====
+const cv=document.getElementById('space'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)document.documentElement.classList.add('rm');
+const pin=document.querySelector('.pin');
+const fades=[...document.querySelectorAll('[data-r]')],outs=[...document.querySelectorAll('[data-out]')];
+const TAU=Math.PI*2,FOV=3.2;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const sm=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const LAND=[[77.8,-105.9],[77.8,-84.7],[77.8,-63.5],[77.8,-42.4],[77.8,-21.2],[73.2,-93.9],[73.2,-78.3],[73.2,-47.0],[73.2,-31.3],[73.2,93.9],[73.2,109.6],[73.2,125.2],[68.8,-161.4],[68.8,-149.0],[68.8,-136.6],[68.8,-124.1],[68.8,-111.7],[68.8,-74.5],[68.8,-49.7],[68.8,-37.2],[68.8,24.8],[68.8,37.2],[68.8,62.1],[68.8,86.9],[68.8,99.3],[68.8,111.7],[68.8,124.1],[68.8,136.6],[68.8,149.0],[68.8,161.4],[68.8,173.8],[64.2,-154.3],[64.2,-144.0],[64.2,-133.7],[64.2,-123.4],[64.2,-113.1],[64.2,-102.9],[64.2,-92.6],[64.2,-82.3],[64.2,-72.0],[64.2,-20.6],[64.2,10.3],[64.2,20.6],[64.2,30.9],[64.2,41.1],[64.2,51.4],[64.2,61.7],[64.2,72.0],[64.2,82.3],[64.2,92.6],[64.2,102.9],[64.2,113.1],[64.2,123.4],[64.2,133.7],[64.2,144.0],[64.2,154.3],[64.2,164.6],[64.2,174.9],[59.8,-157.5],[59.8,-139.5],[59.8,-130.5],[59.8,-121.5],[59.8,-112.5],[59.8,-103.5],[59.8,-76.5],[59.8,13.5],[59.8,31.5],[59.8,40.5],[59.8,49.5],[59.8,58.5],[59.8,67.5],[59.8,76.5],[59.8,85.5],[59.8,94.5],[59.8,103.5],[59.8,112.5],[59.8,121.5],[59.8,130.5],[59.8,139.5],[59.8,148.5],[55.2,-129.1],[55.2,-121.3],[55.2,-113.5],[55.2,-105.7],[55.2,-97.8],[55.2,-90.0],[55.2,-74.3],[55.2,-66.5],[55.2,-3.9],[55.2,11.7],[55.2,27.4],[55.2,35.2],[55.2,43.0],[55.2,50.9],[55.2,58.7],[55.2,66.5],[55.2,74.3],[55.2,82.2],[55.2,90.0],[55.2,97.8],[55.2,105.7],[55.2,113.5],[55.2,121.3],[55.2,129.1],[55.2,160.4],[50.8,-120.0],[50.8,-112.9],[50.8,-105.9],[50.8,-98.8],[50.8,-91.8],[50.8,-84.7],[50.8,-77.6],[50.8,-70.6],[50.8,-63.5],[50.8,-56.5],[50.8,7.1],[50.8,14.1],[50.8,21.2],[50.8,28.2],[50.8,35.3],[50.8,42.4],[50.8,49.4],[50.8,56.5],[50.8,63.5],[50.8,70.6],[50.8,77.6],[50.8,84.7],[50.8,91.8],[50.8,98.8],[50.8,105.9],[50.8,112.9],[50.8,120.0],[50.8,127.1],[50.8,134.1],[46.2,-117.8],[46.2,-111.3],[46.2,-104.7],[46.2,-98.2],[46.2,-91.6],[46.2,-85.1],[46.2,-78.5],[46.2,-72.0],[46.2,-65.5],[46.2,0.0],[46.2,6.5],[46.2,13.1],[46.2,19.6],[46.2,26.2],[46.2,32.7],[46.2,39.3],[46.2,45.8],[46.2,52.4],[46.2,58.9],[46.2,65.5],[46.2,72.0],[46.2,78.5],[46.2,85.1],[46.2,91.6],[46.2,98.2],[46.2,104.7],[46.2,111.3],[46.2,117.8],[46.2,124.4],[46.2,130.9],[46.2,137.5],[41.8,-123.0],[41.8,-117.0],[41.8,-111.0],[41.8,-105.0],[41.8,-99.0],[41.8,-93.0],[41.8,-87.0],[41.8,-81.0],[41.8,-75.0],[41.8,-3.0],[41.8,9.0],[41.8,15.0],[41.8,21.0],[41.8,27.0],[41.8,33.0],[41.8,45.0],[41.8,51.0],[41.8,57.0],[41.8,63.0],[41.8,69.0],[41.8,75.0],[41.8,81.0],[41.8,87.0],[41.8,93.0],[41.8,99.0],[41.8,105.0],[41.8,111.0],[41.8,117.0],[41.8,123.0],[41.8,129.0],[41.8,141.0],[37.2,-120.9],[37.2,-115.3],[37.2,-109.7],[37.2,-104.1],[37.2,-98.4],[37.2,-92.8],[37.2,-87.2],[37.2,-81.6],[37.2,-75.9],[37.2,-8.4],[37.2,-2.8],[37.2,14.1],[37.2,30.9],[37.2,36.6],[37.2,42.2],[37.2,47.8],[37.2,53.4],[37.2,59.1],[37.2,64.7],[37.2,70.3],[37.2,75.9],[37.2,81.6],[37.2,87.2],[37.2,92.8],[37.2,98.4],[37.2,104.1],[37.2,109.7],[37.2,115.3],[37.2,120.9],[37.2,126.6],[32.8,-112.8],[32.8,-107.5],[32.8,-102.1],[32.8,-96.7],[32.8,-91.3],[32.8,-86.0],[32.8,-80.6],[32.8,-5.4],[32.8,0.0],[32.8,5.4],[32.8,10.7],[32.8,21.5],[32.8,37.6],[32.8,43.0],[32.8,48.4],[32.8,53.7],[32.8,59.1],[32.8,64.5],[32.8,69.9],[32.8,75.2],[32.8,80.6],[32.8,86.0],[32.8,91.3],[32.8,96.7],[32.8,102.1],[32.8,107.5],[32.8,112.8],[32.8,118.2],[28.2,-110.6],[28.2,-105.4],[28.2,-100.3],[28.2,-7.7],[28.2,-2.6],[28.2,2.6],[28.2,7.7],[28.2,12.9],[28.2,18.0],[28.2,23.1],[28.2,28.3],[28.2,38.6],[28.2,43.7],[28.2,54.0],[28.2,59.1],[28.2,64.3],[28.2,69.4],[28.2,74.6],[28.2,79.7],[28.2,84.9],[28.2,90.0],[28.2,95.1],[28.2,100.3],[28.2,105.4],[28.2,110.6],[28.2,115.7],[28.2,120.9],[23.8,-103.6],[23.8,-98.6],[23.8,-14.8],[23.8,-9.9],[23.8,-4.9],[23.8,0.0],[23.8,4.9],[23.8,9.9],[23.8,14.8],[23.8,19.7],[23.8,24.7],[23.8,29.6],[23.8,34.5],[23.8,39.5],[23.8,44.4],[23.8,49.3],[23.8,54.2],[23.8,69.0],[23.8,74.0],[23.8,78.9],[23.8,83.8],[23.8,88.8],[23.8,93.7],[23.8,98.6],[23.8,103.6],[23.8,108.5],[23.8,113.4],[19.2,-101.8],[19.2,-97.1],[19.2,-11.8],[19.2,-7.1],[19.2,-2.4],[19.2,2.4],[19.2,7.1],[19.2,11.8],[19.2,16.6],[19.2,21.3],[19.2,26.1],[19.2,30.8],[19.2,35.5],[19.2,45.0],[19.2,49.7],[19.2,54.5],[19.2,73.4],[19.2,78.2],[19.2,82.9],[19.2,97.1],[19.2,101.8],[14.8,-88.8],[14.8,-84.2],[14.8,-14.0],[14.8,-9.4],[14.8,-4.7],[14.8,0.0],[14.8,4.7],[14.8,9.4],[14.8,14.0],[14.8,18.7],[14.8,23.4],[14.8,28.1],[14.8,32.7],[14.8,37.4],[14.8,46.8],[14.8,74.8],[14.8,79.5],[14.8,98.2],[14.8,102.9],[14.8,107.5],[14.8,121.6],[10.2,-72.9],[10.2,-68.4],[10.2,-63.8],[10.2,-13.7],[10.2,-9.1],[10.2,-4.6],[10.2,0.0],[10.2,4.6],[10.2,9.1],[10.2,13.7],[10.2,18.2],[10.2,22.8],[10.2,27.3],[10.2,31.9],[10.2,36.5],[10.2,41.0],[10.2,45.6],[10.2,50.1],[10.2,77.5],[10.2,104.8],[10.2,123.0],[5.8,-74.2],[5.8,-69.8],[5.8,-65.2],[5.8,-60.8],[5.8,-56.2],[5.8,-6.8],[5.8,-2.2],[5.8,6.8],[5.8,11.2],[5.8,15.8],[5.8,20.2],[5.8,24.8],[5.8,29.2],[5.8,33.8],[5.8,38.2],[5.8,42.8],[5.8,47.2],[5.8,101.2],[1.2,-78.8],[1.2,-74.2],[1.2,-69.8],[1.2,-65.2],[1.2,-60.8],[1.2,-56.2],[1.2,-51.8],[1.2,11.2],[1.2,15.8],[1.2,20.2],[1.2,24.8],[1.2,29.2],[1.2,33.8],[1.2,38.2],[1.2,42.8],[1.2,101.2],[1.2,110.2],[1.2,114.8],[1.2,128.2],[-3.2,-78.8],[-3.2,-74.2],[-3.2,-69.8],[-3.2,-65.2],[-3.2,-60.8],[-3.2,-56.2],[-3.2,-51.8],[-3.2,-47.2],[-3.2,-42.8],[-3.2,11.2],[-3.2,15.8],[-3.2,20.2],[-3.2,24.8],[-3.2,29.2],[-3.2,33.8],[-3.2,38.2],[-3.2,105.8],[-3.2,114.8],[-3.2,119.2],[-3.2,132.8],[-3.2,137.2],[-3.2,141.8],[-7.8,-77.5],[-7.8,-72.9],[-7.8,-68.4],[-7.8,-63.8],[-7.8,-59.2],[-7.8,-54.7],[-7.8,-50.1],[-7.8,-45.6],[-7.8,-41.0],[-7.8,-36.5],[-7.8,13.7],[-7.8,18.2],[-7.8,22.8],[-7.8,27.3],[-7.8,31.9],[-7.8,36.5],[-7.8,113.9],[-7.8,141.3],[-7.8,145.8],[-12.2,-76.2],[-12.2,-71.5],[-12.2,-66.9],[-12.2,-62.3],[-12.2,-57.7],[-12.2,-53.1],[-12.2,-48.5],[-12.2,-43.8],[-12.2,-39.2],[-12.2,16.2],[-12.2,20.8],[-12.2,25.4],[-12.2,30.0],[-12.2,34.6],[-12.2,39.2],[-16.8,-70.1],[-16.8,-65.5],[-16.8,-60.8],[-16.8,-56.1],[-16.8,-51.4],[-16.8,-46.8],[-16.8,-42.1],[-16.8,14.0],[-16.8,18.7],[-16.8,23.4],[-16.8,28.1],[-16.8,32.7],[-16.8,37.4],[-16.8,46.8],[-16.8,126.2],[-16.8,130.9],[-16.8,135.6],[-16.8,144.9],[-16.8,168.3],[-21.2,-67.2],[-21.2,-62.4],[-21.2,-57.6],[-21.2,-52.8],[-21.2,-48.0],[-21.2,-43.2],[-21.2,14.4],[-21.2,19.2],[-21.2,24.0],[-21.2,28.8],[-21.2,33.6],[-21.2,48.0],[-21.2,120.0],[-21.2,124.8],[-21.2,129.6],[-21.2,134.4],[-21.2,139.2],[-21.2,144.0],[-21.2,148.8],[-25.8,-67.5],[-25.8,-62.5],[-25.8,-57.5],[-25.8,-52.5],[-25.8,17.5],[-25.8,22.5],[-25.8,27.5],[-25.8,32.5],[-25.8,117.5],[-25.8,122.5],[-25.8,127.5],[-25.8,132.5],[-25.8,137.5],[-25.8,142.5],[-25.8,147.5],[-25.8,152.5],[-30.2,-67.8],[-30.2,-62.6],[-30.2,-57.4],[-30.2,-52.2],[-30.2,20.9],[-30.2,26.1],[-30.2,120.0],[-30.2,125.2],[-30.2,130.4],[-30.2,135.7],[-30.2,140.9],[-30.2,146.1],[-30.2,151.3],[-34.8,-68.2],[-34.8,-62.7],[-34.8,117.3],[-34.8,139.1],[-34.8,144.5],[-34.8,150.0],[-39.2,-72.6],[-39.2,-66.8],[-43.8,-71.4],[-43.8,170.7],[-48.2,-74.7],[-48.2,-67.9],[-52.8,-71.2]];
+const C=[['Colombia',4.6,-74.1,1],['Estados Unidos',39,-98],['España',40.4,-3.7],['México',19.4,-99.1],['Chile',-33.4,-70.6],['Perú',-12,-77]];
+const ll=(la,lo)=>{la*=Math.PI/180;lo*=Math.PI/180;return[Math.cos(la)*Math.cos(lo),-Math.sin(la),Math.cos(la)*Math.sin(lo)]};
+const landV=LAND.map(q=>ll(q[0],q[1])),CV=C.map(c=>ll(c[1],c[2]));
+function fib(n){const p=[];const g=Math.PI*(3-Math.sqrt(5));for(let i=0;i<n;i++){const y=1-(i/(n-1))*2,r=Math.sqrt(1-y*y),t=g*i;p.push([Math.cos(t)*r,y,Math.sin(t)*r])}return p}
+function slerp(a,b,t){const d=clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1),w=Math.acos(d);if(w<1e-4)return a;const s1=Math.sin((1-t)*w)/Math.sin(w),s2=Math.sin(t*w)/Math.sin(w);return[a[0]*s1+b[0]*s2,a[1]*s1+b[1]*s2,a[2]*s1+b[2]*s2]}
+let W,H,DPR,mobile,nodes,edges,adj,rings,halo,stars,signals=[];
+function build(){
+ mobile=W<760;
+ nodes=fib(mobile?150:230);edges=[];adj=nodes.map(()=>[]);
+ const lim=mobile?.36:.29;
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];if(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<lim){adj[i].push(edges.length);adj[j].push(edges.length);edges.push([i,j])}}
+ rings=[{tx:1.15,tz:.25,r:1.32,sp:.35,sat:3},{tx:-.55,tz:-.6,r:1.5,sp:-.22,sat:2},{tx:.2,tz:1.25,r:1.18,sp:.5,sat:2}];
+ halo=Array.from({length:mobile?90:170},()=>{const u=Math.random()*2-1,t=Math.random()*TAU,s=Math.sqrt(1-u*u),rr=1.08+Math.random()*.6;return{p:[Math.cos(t)*s,u,Math.sin(t)*s],rr,tw:Math.random()*TAU,sz:Math.random()*1.2+.3}});
+ stars=Array.from({length:Math.round(W*H/(mobile?9000:7000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,tw:Math.random()*TAU,sp:.4+Math.random()*1.2,dx:(Math.random()-.5)*.04,dep:Math.random()}));
+}
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);build()}
+new ResizeObserver(resize).observe(cv);
+function rot(p,ay,ax){let[x,y,z]=p;let c=Math.cos(ay),s=Math.sin(ay);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(ax);s=Math.sin(ax);[y,z]=[y*c-z*s,y*s+z*c];return[x,y,z]}
+let CX,CY,R;
+const proj=p=>{const k=FOV/(FOV+p[2]);return[CX+p[0]*R*k,CY+p[1]*R*k,k,p[2]]};
+const L=[-.55,-.6,-.58];
+const lit=r=>Math.max(0,-(r[0]*L[0]+r[1]*L[1]+r[2]*L[2]));
+let SP=0,PS=0;
+function readScroll(){const r=pin.getBoundingClientRect();const span=r.height-innerHeight;SP=reduce?1:clamp(-r.top/Math.max(1,span))}
+addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll);readScroll();PS=SP;
+function ui(p){
+ for(const el of fades){const[a,b]=el.dataset.r.split(',').map(Number);const t=sm(p,a,b);el.style.opacity=t;el.style.transform=(el.classList.contains('copy')?'':'')+`translateY(${(1-t)*26}px)`;el.style.pointerEvents=t>.5?'':'none'}
+ for(const el of outs){const[a,b]=el.dataset.out.split(',').map(Number);const t=1-sm(p,a,b);el.style.opacity=t;el.style.transform=`translateY(${(1-t)*-20}px)`}
+}
+function spawn(){if(!edges.length)return;const e=Math.floor(Math.random()*edges.length);signals.push({e,t:0,dir:Math.random()<.5,sp:.008+Math.random()*.012,hops:2+Math.floor(Math.random()*4)})}
+let last=0,ang=0,acc=0;
+function frame(ts){
+ const dt=Math.min(50,ts-last||16);last=ts;
+ PS+=(SP-PS)*(reduce?1:Math.min(1,dt*.008));// suavizado del scroll
+ const p=PS;ui(p);
+ const move=sm(p,.1,.32),burst=sm(p,.04,.22)*(1-sm(p,.36,.5)),globe=sm(p,.42,.58),arcs=sm(p,.52,.7);
+ // posición y tamaño
+ const m=Math.min(W,H);
+ if(mobile){CX=W/2;CY=lerp(H*.42,H*.24,move);R=lerp(Math.min(W*.36,H*.22),Math.min(W*.27,H*.15),move)}
+ else{CX=lerp(W/2,W*.72,move);CY=H*.48;R=lerp(m*.29,m*.27,move)}
+ // rotación: libre + impulso de scroll; con el globo se orienta hacia Colombia
+ if(!reduce)ang+=dt*0.00012*(1-globe);
+ const free=ang+p*5.2;
+ const tgt=0.2618+TAU*Math.round((ang+.42*5.2-0.2618)/TAU);
+ const ay=lerp(free,tgt+Math.sin(ts*.0004)*.08*globe,globe);
+ const ax=lerp(-.32+Math.sin(ang*.7)*.06,-.18,globe);
+ cx.clearRect(0,0,W,H);
+ // estrellas con paralaje
+ cx.fillStyle='#bfefff';
+ for(const s of stars){if(!reduce){s.x+=s.dx;if(s.x<0)s.x=W;if(s.x>W)s.x=0}const y=(s.y-p*H*.35*(.3+s.dep)+H*4)%H;cx.globalAlpha=.25+.45*(.5+.5*Math.sin(ts*.001*s.sp+s.tw));cx.beginPath();cx.arc(s.x,y,s.r,0,TAU);cx.fill()}
+ cx.globalAlpha=1;
+ // brillo del núcleo
+ let g=cx.createRadialGradient(CX,CY,R*.1,CX,CY,R*2);g.addColorStop(0,`rgba(0,205,236,${.18+.1*burst})`);g.addColorStop(.45,'rgba(21,38,90,.22)');g.addColorStop(1,'rgba(3,10,22,0)');cx.fillStyle=g;cx.beginPath();cx.arc(CX,CY,R*2,0,TAU);cx.fill();
+ // anillos
+ const rx=1+.22*burst+.1*move;
+ const ringPts=rings.map(rg=>{const pts=[];for(let i=0;i<=96;i++){const t=i/96*TAU;let q=[Math.cos(t)*rg.r*rx,0,Math.sin(t)*rg.r*rx];q=rot(q,0,rg.tx+p*1.2);q=rot(q,rg.tz,0);q=rot(q,ay*.6,ax);pts.push(proj(q))}return pts});
+ const ringA=1-.55*globe;
+ const drawRings=front=>{ringPts.forEach(pts=>{for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];if((a[3]<0)!==front)continue;cx.strokeStyle=`rgba(0,205,236,${(front?.55:.16)*ringA})`;cx.lineWidth=front?1.2:.8;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}})};
+ drawRings(false);
+ // partículas (se dispersan al empezar el scroll)
+ const HP=halo.map(h=>{const e=h.rr*(1+burst*.9*h.tw/TAU);const r=rot([h.p[0]*e,h.p[1]*e,h.p[2]*e],ay*.8,ax);return[...proj(r),h]});
+ const drawHalo=front=>{for(const q of HP){if((q[3]<0)!==front)continue;const a=(front?.7:.25)*(.5+.5*Math.sin(ts*.002+q[4].tw))*(1-.5*globe);cx.fillStyle=`rgba(176,249,255,${a})`;cx.beginPath();cx.arc(q[0],q[1],q[4].sz*q[2],0,TAU);cx.fill()}};
+ drawHalo(false);
+ // red de nodos
+ const net=1-.65*globe;
+ const PN=nodes.map(q=>{const r=rot(q,ay,ax);const pr=proj(r);return{x:pr[0],y:pr[1],k:pr[2],z:r[2],l:lit(r)}});
+ cx.lineWidth=.8;
+ for(const[i,j]of edges){const a=PN[i],b=PN[j];const front=(a.z+b.z)/2<0;const al=(front?.12+.38*((a.l+b.l)/2):.05)*net;cx.strokeStyle=`rgba(${front?'120,230,255':'60,120,190'},${al})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+ for(const q of PN){const front=q.z<0;const b=(front?.35+.65*q.l:.18)*net;const sz=(front?1.7:1.1)*q.k;if(front&&q.l>.55){cx.fillStyle=`rgba(0,205,236,${.18*q.l*net})`;cx.beginPath();cx.arc(q.x,q.y,sz*4.5,0,TAU);cx.fill()}cx.fillStyle=front?`rgba(210,250,255,${b})`:`rgba(90,150,210,${b})`;cx.beginPath();cx.arc(q.x,q.y,sz,0,TAU);cx.fill()}
+ // continentes
+ if(globe>0){for(let i=0;i<landV.length;i+=mobile?2:1){const r=rot(landV[i],ay,ax);if(r[2]>.15)continue;const q=proj(r);const front=r[2]<0;const a=globe*(front?.35+.6*lit(r):.12);cx.fillStyle=`rgba(0,205,236,${a})`;cx.beginPath();cx.arc(q[0],q[1],(mobile?1.5:1.7)*q[2],0,TAU);cx.fill()}}
+ // señales en la red
+ if(!reduce){acc+=dt;const every=(mobile?220:140)/(1+burst*2);while(acc>every){acc-=every;if(signals.length<(mobile?14:26)*(1-.7*globe))spawn()}}
+ for(const s of signals){const[i0,j0]=edges[s.e];const A=s.dir?PN[j0]:PN[i0],B=s.dir?PN[i0]:PN[j0];if(!reduce)s.t+=s.sp*dt/16*(1+burst);const t=Math.min(1,s.t);const x=A.x+(B.x-A.x)*t,y=A.y+(B.y-A.y)*t;const front=(A.z+B.z)/2<0;const tx=A.x+(B.x-A.x)*Math.max(0,t-.35),ty=A.y+(B.y-A.y)*Math.max(0,t-.35);const gr=cx.createLinearGradient(tx,ty,x,y);gr.addColorStop(0,'rgba(0,205,236,0)');gr.addColorStop(1,front?`rgba(200,255,255,${.95*net})`:'rgba(0,205,236,.3)');cx.strokeStyle=gr;cx.lineWidth=front?2:1.2;cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(x,y);cx.stroke();
+  if(s.t>=1){const end=s.dir?i0:j0;s.hops--;const o=adj[end];if(s.hops>0&&o.length){s.e=o[Math.floor(Math.random()*o.length)];s.dir=edges[s.e][1]===end;s.t=0}else s.dead=true}}
+ signals=signals.filter(s=>!s.dead);
+ // arcos desde Manizales y países
+ if(arcs>0){
+  const co=CV[0];
+  CV.slice(1).forEach((v,i)=>{const seg=clamp(arcs*1.4-i*.1);if(seg<=0)return;const n=40;cx.lineWidth=1.6;let prev=null;
+   for(let k=0;k<=n*seg;k++){const t=k/n;const q=slerp(co,v,t);const h=1+.22*Math.sin(Math.PI*t);const r=rot([q[0]*h,q[1]*h,q[2]*h],ay,ax);const pr=proj(r);if(prev){cx.strokeStyle=`rgba(176,249,255,${r[2]<.1?.85:.2})`;cx.beginPath();cx.moveTo(prev[0],prev[1]);cx.lineTo(pr[0],pr[1]);cx.stroke()}prev=pr}
+   if(seg>=1&&!reduce){const t=((ts*.00035)+i*.21)%1;const q=slerp(co,v,t);const h=1+.22*Math.sin(Math.PI*t);const r=rot([q[0]*h,q[1]*h,q[2]*h],ay,ax);const pr=proj(r);cx.fillStyle='#ffffff';cx.beginPath();cx.arc(pr[0],pr[1],2.6,0,TAU);cx.fill();cx.fillStyle='rgba(0,205,236,.3)';cx.beginPath();cx.arc(pr[0],pr[1],7,0,TAU);cx.fill()}
+  });
+  cx.font=`600 ${mobile?11:13}px Inter, Arial, sans-serif`;cx.textBaseline='middle';
+  C.forEach((c,i)=>{const r=rot(CV[i],ay,ax);if(r[2]>.05)return;const q=proj(r);const a=arcs*clamp(-r[2]*3+.4);const sede=c[3];
+   cx.fillStyle=`rgba(${sede?'233,254,255':'0,205,236'},${a})`;cx.beginPath();cx.arc(q[0],q[1],sede?5:3.6,0,TAU);cx.fill();
+   cx.strokeStyle=`rgba(0,205,236,${a*.6})`;cx.lineWidth=1;cx.beginPath();cx.arc(q[0],q[1],(sede?9:7)+3*Math.sin(ts*.004+i),0,TAU);cx.stroke();
+   if(mobile&&!sede)return;
+   const label=sede?c[0]+' · Sede':c[0];const tw=cx.measureText(label).width;const left=q[0]<CX-R*.2;const bx=left?q[0]-tw-26:q[0]+12,by=q[1]-12;
+   cx.fillStyle=`rgba(3,10,22,${.82*a})`;cx.strokeStyle=`rgba(0,205,236,${.45*a})`;cx.beginPath();cx.roundRect(bx,by,tw+16,24,12);cx.fill();cx.stroke();
+   cx.fillStyle=`rgba(255,255,255,${a})`;cx.fillText(label,bx+8,by+12.5)});
+ }
+ drawHalo(true);drawRings(true);
+ rings.forEach((rg,ri)=>{for(let k=0;k<rg.sat;k++){const t=ang*rg.sp*12+p*4+k*TAU/rg.sat+ri;let q=[Math.cos(t)*rg.r*rx,0,Math.sin(t)*rg.r*rx];q=rot(q,0,rg.tx+p*1.2);q=rot(q,rg.tz,0);q=rot(q,ay*.6,ax);const pr=proj(q);const front=pr[3]<0;cx.fillStyle=`rgba(0,205,236,${(front?.25:.08)*ringA})`;cx.beginPath();cx.arc(pr[0],pr[1],7*pr[2],0,TAU);cx.fill();cx.fillStyle=front?`rgba(233,254,255,${ringA})`:'rgba(120,200,230,.4)';cx.beginPath();cx.arc(pr[0],pr[1],2.6*pr[2],0,TAU);cx.fill()}});
+ g=cx.createRadialGradient(CX-R*.35,CY-R*.4,R*.2,CX,CY,R*1.15);g.addColorStop(0,'rgba(176,249,255,.10)');g.addColorStop(.7,'rgba(0,205,236,.03)');g.addColorStop(1,'rgba(0,205,236,0)');cx.fillStyle=g;cx.beginPath();cx.arc(CX,CY,R*1.15,0,TAU);cx.fill();
+ if(!reduce&&!document.hidden)requestAnimationFrame(frame);
+}
+resize();requestAnimationFrame(frame);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce){last=performance.now();requestAnimationFrame(frame)}});
+}
+
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;var v=b.getAttribute('data-copy');var done=function(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){fallback()})}else fallback();function fallback(){var t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();done()}});
+</script>
+</body>
+</html>
