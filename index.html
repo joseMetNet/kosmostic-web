@@ -430,8 +430,9 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 .cli-card b{font-family:'Space Grotesk',Arial,sans-serif;font-size:21px}
 .cli-card small{font-size:14px;color:#c9d2ec}
 .cli-card i{font-style:normal;font-size:24px;color:var(--cyan)}
-@media(max-width:600px){.cli-btn span{display:none}.bar .cli-btn{padding:0 12px}.bar .btn.main{padding:0 14px;white-space:nowrap}.vplay{width:100px;height:100px}.vin{padding:90px 20px}.cli-card{padding:16px;gap:14px}.cli-ic{width:48px;height:48px;border-radius:14px}.cli-ic svg{width:24px;height:24px}.cli-card b{font-size:18px}.cli-card i{font-size:20px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:600px){.cli-btn span{display:none}.bar .cli-btn{padding:0 12px}.bar .btn.main{padding:0 12px;white-space:nowrap}.vplay{width:100px;height:100px}.vin{padding:90px 20px}.cli-card{padding:16px;gap:14px}.cli-ic{width:48px;height:48px;border-radius:14px}.cli-ic svg{width:24px;height:24px}.cli-card b{font-size:18px}.cli-card i{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*:not(.lmq-t){animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:420px){.bar{gap:10px;padding:12px 14px}.bar img{height:32px}.hb{gap:8px}.bar .btn.main{font-size:13px;padding:0 12px}.bar .cli-btn{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -440,7 +441,7 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 <div class="bar">
 <a href="#inicio" aria-label="Kosmostic, inicio"><img src="img/blanco_lado.png" alt="Kosmostic"></a>
 <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#equipo">Equipo</a><a href="#opiniones">Opiniones</a><a href="#faq">Preguntas</a><a href="#pagos">Pagos</a><a href="#contacto">Contacto</a></nav>
-<div class="hb"><a class="btn ghost cli-btn" href="#clientes" aria-label="Acceso clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Clientes</span></a><a class="btn main" href="#contacto">Asesoría gratis</a></div>
+<div class="hb"><a class="btn ghost cli-btn" href="#clientes" aria-label="Acceso clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Clientes</span></a><a class="btn main" href="#contacto">Asesoría sin costo</a></div>
 </div>
 </header>
 
@@ -524,7 +525,7 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 <section class="band pasos" id="pasos"><div class="wrap">
 <h2 class="rv">Empezar es así de simple</h2>
 <ol class="steps">
-<li class="rv"><span class="n">1</span><h3>Asesoría gratis</h3><p>Escuchamos tu operación y te proponemos la solución.</p></li>
+<li class="rv"><span class="n">1</span><h3>Asesoría sin costo</h3><p>Escuchamos tu operación y te proponemos la solución.</p></li>
 <li class="rv"><span class="n">2</span><h3>Demo sin costo</h3><p>Pruebas el servicio antes de comprometerte.</p></li>
 <li class="rv"><span class="n">3</span><h3>Activación</h3><p>Configuramos y probamos la calidad en minutos.</p></li>
 <li class="rv"><span class="n">4</span><h3>Acompañamiento 24/7</h3><p>Soporte humano y pago por consumo.</p></li>
@@ -732,8 +733,8 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 // ===== esfera 3D con scroll =====
 const cv=document.getElementById('space'),cx=cv.getContext('2d');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(reduce)document.documentElement.classList.add('rm');
+// El globo se muestra igual en todos los equipos, también con "Reducir movimiento" activo en iPhone/Mac (solo avanza con el scroll de la persona).
+const reduce=false;
 const pin=document.querySelector('.pin');
 const fades=[...document.querySelectorAll('[data-r]')],outs=[...document.querySelectorAll('[data-out]')];
 const TAU=Math.PI*2,FOV=3.2;
@@ -756,8 +757,10 @@ function build(){
  halo=Array.from({length:mobile?90:170},()=>{const u=Math.random()*2-1,t=Math.random()*TAU,s=Math.sqrt(1-u*u),rr=1.08+Math.random()*.6;return{p:[Math.cos(t)*s,u,Math.sin(t)*s],rr,tw:Math.random()*TAU,sz:Math.random()*1.2+.3}});
  stars=Array.from({length:Math.round(W*H/(mobile?9000:7000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,tw:Math.random()*TAU,sp:.4+Math.random()*1.2,dx:(Math.random()-.5)*.04,dep:Math.random()}));
 }
-function resize(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);build()}
-new ResizeObserver(resize).observe(cv);
+function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w===W&&h===H&&cv.width)return;DPR=Math.min(devicePixelRatio||1,2);W=w;H=h;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);build();if(reduce||document.hidden)requestAnimationFrame(frame)}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(cv);
+addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));addEventListener('pageshow',()=>resize());
+if(!cx.roundRect)cx.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 function rot(p,ay,ax){let[x,y,z]=p;let c=Math.cos(ay),s=Math.sin(ay);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(ax);s=Math.sin(ax);[y,z]=[y*c-z*s,y*s+z*c];return[x,y,z]}
 let CX,CY,R;
 const proj=p=>{const k=FOV/(FOV+p[2]);return[CX+p[0]*R*k,CY+p[1]*R*k,k,p[2]]};
@@ -773,6 +776,11 @@ function ui(p){
 function spawn(){if(!edges.length)return;const e=Math.floor(Math.random()*edges.length);signals.push({e,t:0,dir:Math.random()<.5,sp:.008+Math.random()*.012,hops:2+Math.floor(Math.random()*4)})}
 let last=0,ang=0,acc=0;
 function frame(ts){
+ if(!W||!H){resize();if(!W||!H){requestAnimationFrame(frame);return}}
+ try{draw(ts)}catch(e){console.warn(e)}
+ if(!reduce&&!document.hidden)requestAnimationFrame(frame);
+}
+function draw(ts){
  const dt=Math.min(50,ts-last||16);last=ts;
  PS+=(SP-PS)*(reduce?1:Math.min(1,dt*.008));// suavizado del scroll
  const p=PS;ui(p);
@@ -836,7 +844,6 @@ function frame(ts){
  drawHalo(true);drawRings(true);
  rings.forEach((rg,ri)=>{for(let k=0;k<rg.sat;k++){const t=ang*rg.sp*12+p*4+k*TAU/rg.sat+ri;let q=[Math.cos(t)*rg.r*rx,0,Math.sin(t)*rg.r*rx];q=rot(q,0,rg.tx+p*1.2);q=rot(q,rg.tz,0);q=rot(q,ay*.6,ax);const pr=proj(q);const front=pr[3]<0;cx.fillStyle=`rgba(0,205,236,${(front?.25:.08)*ringA})`;cx.beginPath();cx.arc(pr[0],pr[1],7*pr[2],0,TAU);cx.fill();cx.fillStyle=front?`rgba(233,254,255,${ringA})`:'rgba(120,200,230,.4)';cx.beginPath();cx.arc(pr[0],pr[1],2.6*pr[2],0,TAU);cx.fill()}});
  g=cx.createRadialGradient(CX-R*.35,CY-R*.4,R*.2,CX,CY,R*1.15);g.addColorStop(0,'rgba(176,249,255,.10)');g.addColorStop(.7,'rgba(0,205,236,.03)');g.addColorStop(1,'rgba(0,205,236,0)');cx.fillStyle=g;cx.beginPath();cx.arc(CX,CY,R*1.15,0,TAU);cx.fill();
- if(!reduce&&!document.hidden)requestAnimationFrame(frame);
 }
 resize();requestAnimationFrame(frame);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce){last=performance.now();requestAnimationFrame(frame)}});
