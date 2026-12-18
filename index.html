@@ -621,9 +621,15 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 .kp-note a{color:#00A5D2;font-weight:600}
 .kp-llave{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;background:linear-gradient(135deg,#f4fbfe,#fff)}
 .kp-llq{width:190px;height:auto;flex:none;border-radius:16px;box-shadow:0 14px 34px rgba(14,22,48,.18)}
-.kp-llt{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;max-width:560px}
+.kp-llt{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.kp-steps{flex:1 1 300px;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;border-radius:16px;background:#fff;border:1px solid #e6e9f2}
+.kp-steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:st}
+.kp-steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;column-gap:12px;font-size:14px;color:#4A5578;line-height:1.45}
+.kp-steps li::before{content:counter(st);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:#00A5D2;color:#fff;font-weight:800;display:grid;place-items:center}
+.kp-steps li>b{color:#0E1630;font-size:15px}.kp-steps li span b{color:#0E1630}
 .kp-llt .kp-dl{max-width:380px}
 .kp-btn2{align-self:flex-start;background:#15265a}
+@media(max-width:980px){.kp-llave{flex-wrap:wrap}.kp-steps{flex-basis:100%}}
 @media(max-width:600px){.kp-llave{flex-direction:column;align-items:stretch}.kp-llq{width:min(240px,70%);align-self:center}.kp-btn2{align-self:stretch}}
 </style>
 <div class="kp-eb">Medios de pago</div>
@@ -638,7 +644,12 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
  <div class="kp-card kp-llave"><img class="kp-llq" src="img/qr-llave-bancolombia.png" alt="Código QR Bre-B de Bancolombia para pagar a la llave @llavekosmostic de Kosmos TIC S.A.S." width="574" height="1023" loading="lazy"><div class="kp-llt"><div class="kp-top"><div class="kp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><div><h3>Pago con llave Bre-B</h3><p class="kp-sub">Al instante desde la app de tu banco · Bancolombia</p></div></div>
   <p class="kp-sub" style="margin:0">Escanea el código QR desde la app de tu banco o paga directamente a nuestra llave. El pago llega al instante a Kosmos TIC S.A.S.</p>
   <dl class="kp-dl"><dt>Llave</dt><dd><span class="kp-n">@llavekosmostic</span><button class="kp-cp" type="button" data-copy="@llavekosmostic">Copiar</button></dd></dl>
-  <a class="kp-btn kp-btn2" href="img/qr-llave-bancolombia.png" download="QR-llave-Kosmostic.png">Descargar el código QR ↓</a></div></div>
+  <a class="kp-btn kp-btn2" href="img/qr-llave-bancolombia.png" download="QR-llave-Kosmostic.png">Descargar el código QR ↓</a></div>
+<div class="kp-steps"><p class="kp-h" style="margin:0">Cómo pagar en 3 pasos</p><ol>
+<li><b>Abre la app de tu banco</b><span>Cualquier banco o billetera que tenga Bre-B.</span></li>
+<li><b>Escanea el QR o escribe la llave</b><span>Elige pagar con llave Bre-B y usa <b>@llavekosmostic</b>.</span></li>
+<li><b>Envíanos el comprobante</b><span>A comercial@kosmostic.com o por WhatsApp para confirmar tu servicio.</span></li>
+</ol><div class="kp-tags"><span>Al instante</span><span>Desde cualquier banco con Bre-B</span></div></div></div>
  <div class="kp-card"><div class="kp-top"><div class="kp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5H3zM5 10v7M9.7 10v7M14.3 10v7M19 10v7M3 20h18"/></svg></div><div><h3>Transferencia en Colombia</h3><p class="kp-sub">Titular: Kosmos TIC S.A.S. · NIT 901.781.888-1</p></div></div>
   <p class="kp-h" style="margin-top:4px">Bancolombia · Cuenta corriente</p><dl class="kp-dl"><dt>Número</dt><dd><span class="kp-n">07000005107</span><button class="kp-cp" type="button" data-copy="07000005107">Copiar</button></dd></dl>
   <p class="kp-h">Davivienda · Cuenta de ahorros</p><dl class="kp-dl"><dt>Número</dt><dd><span class="kp-n">108900728974</span><button class="kp-cp" type="button" data-copy="108900728974">Copiar</button></dd></dl>
