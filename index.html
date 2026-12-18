@@ -432,8 +432,9 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 .cli-card i{font-style:normal;font-size:24px;color:var(--cyan)}
 @media(max-width:600px){.cli-btn span{display:none}.bar .cli-btn{padding:0 12px}.bar .btn.main{padding:0 12px;white-space:nowrap}.vplay{width:100px;height:100px}.vin{padding:90px 20px}.cli-card{padding:16px;gap:14px}.cli-ic{width:48px;height:48px;border-radius:14px}.cli-ic svg{width:24px;height:24px}.cli-card b{font-size:18px}.cli-card i{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*:not(.lmq-t){animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-@media(max-width:420px){.bar{gap:10px;padding:12px 14px}.bar img{height:32px}.hb{gap:8px}.bar .btn.main{font-size:13px;padding:0 12px}.bar .cli-btn{padding:0 10px}}
+@media(max-width:480px){.bar{gap:8px;padding:12px 12px}.bar>a:first-child{flex:0 1 auto;min-width:0}.bar img{height:30px;max-width:100%;object-fit:contain;object-position:left center}.hb{gap:6px;flex:none}.bar .btn{min-height:40px}.bar .btn.main{font-size:12.5px;padding:0 10px}.bar .cli-btn,.bar .lang-btn{padding:0 9px;min-width:40px}}
 .ct-st{margin:12px 0 0;font-size:14px;font-weight:600;color:#0a7a4f;min-height:0}.ct-st:empty{display:none}.ct-st.bad{color:#c0392b}.ct-form input.bad,.ct-form textarea.bad{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}.ct-form .ct-send:disabled{opacity:.7;cursor:wait}
+.bar .lang-btn{min-width:44px;padding:0 10px;font:inherit;font-size:14px;font-weight:700;letter-spacing:.04em;background:transparent;color:#fff;cursor:pointer}.bar .lang-btn:hover{background:rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -442,7 +443,7 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 <div class="bar">
 <a href="#inicio" aria-label="Kosmostic, inicio"><img src="img/blanco_lado.png" alt="Kosmostic"></a>
 <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#equipo">Equipo</a><a href="#opiniones">Opiniones</a><a href="#faq">Preguntas</a><a href="#pagos">Pagos</a><a href="#contacto">Contacto</a></nav>
-<div class="hb"><a class="btn ghost cli-btn" href="#clientes" aria-label="Acceso clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Clientes</span></a><a class="btn main" href="#contacto">Asesoría sin costo</a></div>
+<div class="hb"><button type="button" class="btn ghost lang-btn" id="langsw" data-noi18n lang="en" aria-label="View in English">EN</button><a class="btn ghost cli-btn" href="#clientes" aria-label="Acceso clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Clientes</span></a><a class="btn main" href="#contacto">Asesoría sin costo</a></div>
 </div>
 </header>
 
@@ -839,7 +840,7 @@ function draw(ts){
    cx.fillStyle=`rgba(${sede?'233,254,255':'0,205,236'},${a})`;cx.beginPath();cx.arc(q[0],q[1],sede?5:3.6,0,TAU);cx.fill();
    cx.strokeStyle=`rgba(0,205,236,${a*.6})`;cx.lineWidth=1;cx.beginPath();cx.arc(q[0],q[1],(sede?9:7)+3*Math.sin(ts*.004+i),0,TAU);cx.stroke();
    if(mobile&&!sede)return;
-   const label=sede?c[0]+' · Sede':c[0];const tw=cx.measureText(label).width;const left=q[0]<CX-R*.2;const bx=left?q[0]-tw-26:q[0]+12,by=q[1]-12;
+   const tr=window.__tr||(x=>x),label=sede?tr(c[0]+' · Sede'):tr(c[0]);const tw=cx.measureText(label).width;const left=q[0]<CX-R*.2;const bx=left?q[0]-tw-26:q[0]+12,by=q[1]-12;
    cx.fillStyle=`rgba(3,10,22,${.82*a})`;cx.strokeStyle=`rgba(0,205,236,${.45*a})`;cx.beginPath();cx.roundRect(bx,by,tw+16,24,12);cx.fill();cx.stroke();
    cx.fillStyle=`rgba(255,255,255,${a})`;cx.fillText(label,bx+8,by+12.5)});
  }
@@ -874,7 +875,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  fd.append('description',(msg||'Solicitud de asesoría')+'\n\n— Enviado desde la página web. Autorizó tratamiento de datos (Ley 1581 de 2012).');
  btn.disabled=true;btn.textContent='Enviando…';say('');
  try{await fetch(URL,{method:'POST',mode:'no-cors',body:fd});
-  f.reset();f.classList.add('sent');say('¡Gracias, '+name.split(' ')[0]+'! Recibimos tu solicitud y un asesor te contactará muy pronto.');
+  f.reset();f.classList.add('sent');say((window.__tr||(x=>x))('¡Gracias, {n}! Recibimos tu solicitud y un asesor te contactará muy pronto.').replace('{n}',name.split(' ')[0]));
  }catch(err){say('No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.',1)}
  btn.disabled=false;btn.textContent='Solicitar asesoría'});}
 {const T={es:{kick:'RECOMENDACIONES Y OPINIONES',h:'¿Cómo fue tu experiencia con Kosmostic?',p:'Cuéntanos qué te gustó, qué podemos mejorar o a quién nos recomendarías. Leemos cada mensaje.',type:'¿Qué tipo de opinión tienes?',o0:'Selecciona una opción',o1:'Recomendación',o2:'Felicitación',o3:'Sugerencia',o4:'Queja o reclamo',o5:'Otro',msg:'¿Qué quieres contarnos?',msgph:'Escribe aquí tu opinión',rate:'¿Cómo calificarías a Kosmostic?',nps:'¿Qué tan probable es que nos recomiendes?',npso:'Elige tu puntaje (0-10)',mail:'¿Quieres que hablemos? Déjanos tu correo.',mailph:'Correo (opcional)',ok:'Autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y acepto el',okl:'Aviso de tratamiento de datos personales',send:'Enviar opinión',note:'Al enviar se abre WhatsApp con tu mensaje listo para Kosmostic.',
@@ -883,7 +884,7 @@ en:{kick:'REVIEWS AND RECOMMENDATIONS',h:'How was your experience with Kosmostic
 w:['Hi Kosmostic, here is my feedback:','Type','Message','Rating','Likelihood to recommend','Email','Not rated']}};
 const box=document.getElementById('recomendaciones'),f=document.getElementById('fbform');let L='es';
 const setL=l=>{L=l;box.lang=l;box.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T[l][e.dataset.i]});box.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=T[l][e.dataset.ph]});box.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l))};
-box.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.lang)));
+window.__fbSetL=setL;box.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>window.setLang?window.setLang(b.dataset.lang):setL(b.dataset.lang)));
 const ok=document.getElementById('fb-ok'),okl=document.getElementById('fbok-l');
 document.getElementById('fb-hopen').addEventListener('click',e=>{e.preventDefault();window.__hdT=ok;window.__hdOpen&&window.__hdOpen()});
 ok.addEventListener('change',()=>{if(ok.checked)okl.classList.remove('err')});
@@ -928,5 +929,6 @@ document.getElementById('vclose').addEventListener('click',shut);
 dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
 dlg.addEventListener('close',()=>v.pause());}
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>
