@@ -274,7 +274,7 @@ footer img{height:34px;width:auto}
 .ct-ceo{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid #e6e9f2;color:#0e1630;transition:transform .2s,border-color .2s}
 .ct-ceo:hover{border-color:#00a5d2}
 .ct-ceo img,.ct-ic{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover}
-.ct-ic{display:grid;place-items:center;background:#15265a;color:var(--cyan)}
+.ct-ic,.ct-ceo .ct-ic{display:grid;place-items:center;background:#15265a;color:var(--cyan)}
 .ct-ceo span{display:flex;flex-direction:column;gap:2px}
 .ct-ceo small{font-size:13px;font-weight:700;color:#4a5578}
 .ct-ceo b{font-size:18px;font-weight:800}
@@ -288,7 +288,25 @@ footer img{height:34px;width:auto}
 .ct-send{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--cyan);color:#05111d;font-weight:800;font-size:16px;transition:transform .2s,filter .2s}
 .ct-send:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .ct-form>.ct-f{flex:1}.ct-form textarea{flex:1;min-height:96px;resize:vertical}
-.ct-legal{margin:0;font-size:12px;color:#4a5578}
+.ct-ok{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45;color:#4a5578;cursor:pointer}
+.ct-ok input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#00a5d2;cursor:pointer}
+.ct-ok button{display:inline;text-align:left;padding:0;border:0;background:none;font:inherit;font-weight:700;color:#0077a8;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.ct-ok.err{color:#c0262d}.ct-ok.err input{outline:2px solid #c0262d;outline-offset:2px}
+button.ct-send{border:0;cursor:pointer;font-family:inherit}
+.hdlg{width:min(760px,94vw);max-height:min(86vh,900px);padding:0;border:0;border-radius:24px;background:#fff;color:#0e1630;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.hdlg[open]{display:flex;flex-direction:column}
+.hdlg::backdrop{background:rgba(2,7,17,.75);backdrop-filter:blur(4px)}
+.hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 30px 18px;border-bottom:1px solid #e6e9f2}
+.hd-top h2{font-size:clamp(20px,2.4vw,26px);line-height:1.15;letter-spacing:-.5px;color:#0e1630}
+.hd-top small{display:block;margin-top:6px;font-size:13px;color:#4a5578}
+.hd-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #e6e9f2;background:#f6f8fc;font-size:22px;line-height:1;color:#0e1630;cursor:pointer}
+.hd-body{overflow-y:auto;padding:22px 30px;font-size:15px;line-height:1.6;color:#2b3554}
+.hd-body h3{margin:22px 0 8px;font-size:16px;font-family:Inter,Arial,sans-serif;font-weight:800;color:#0e1630}
+.hd-body p{margin:0 0 12px}.hd-body ul{margin:0 0 12px;padding-left:20px}.hd-body li{margin-bottom:6px}
+.hd-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;padding:18px 30px;border-top:1px solid #e6e9f2;background:#f6f8fc}
+.hd-foot button{min-height:48px;padding:0 24px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer}
+.hd-no{border:1px solid #c7cfe3;background:#fff;color:#0e1630}.hd-yes{border:0;background:var(--cyan);color:#05111d}
+@media(max-width:600px){.hd-top,.hd-body,.hd-foot{padding-left:20px;padding-right:20px}.hd-foot button{flex:1}}
 @media(max-width:600px){.ct-form{padding:22px}.ct-wa b,.ct-ceo b{font-size:16px}}
 /* ===== industrias ===== */
 .ind{margin-top:clamp(56px,7vw,88px)}
@@ -396,6 +414,26 @@ footer img{height:34px;width:auto}
 <span class="vmeta rv">VER VIDEO · 1:40</span>
 </div>
 </section>
+<dialog class="hdlg" id="hdlg" aria-labelledby="hd-t">
+<div class="hd-top"><div><h2 id="hd-t">Aviso de manejo y tratamiento de datos personales</h2><small>KOSMOS TIC S.A.S. · Conforme a la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013</small></div><button class="hd-x" type="button" id="hclose" aria-label="Cerrar">×</button></div>
+<div class="hd-body">
+<p>El presente Aviso de Privacidad establece los términos y condiciones en virtud de los cuales KOSMOS TIC SOCIEDAD POR ACCIONES SIMPLIFICADAS, Sigla KOSMOS TIC S.A.S., identificada con NIT: 901781888-1, con domicilio en la CRA 23 # 62 – 16 Edificio Torres Panorama Oficina 216 en el municipio de Manizales, Caldas, correo electrónico comercial@kosmostic.com y teléfono 3046456163, realizará el tratamiento de sus datos personales.</p>
+<p>Este aviso se presenta en cumplimiento a lo dispuesto en el marco normativo existente en Colombia para la gestión y administración de datos personales, especialmente la Ley 1581 de 2012 y su Decreto reglamentario 1377 de 2013.</p>
+<h3>1. Tratamiento y finalidad</h3>
+<p>El Tratamiento que realizará KOSMOS TIC S.A.S. con la información personal será la recolección, almacenamiento, uso, circulación, supresión, compartir, actualizar, corregir y transmitir datos. Dicho tratamiento se efectuará para efectos de cumplir con las finalidades establecidas por la ley y el desarrollo del objeto social de la compañía. Las finalidades del tratamiento son:</p>
+<ul><li>Efectuar las gestiones pertinentes para el desarrollo del objeto social de la compañía en lo que tiene que ver con el cumplimiento del objeto del contrato o acuerdo de servicio celebrado con el Titular de la información.</li><li>Gestionar trámites, solicitudes, quejas y reclamos.</li><li>Efectuar encuestas de satisfacción respecto de los bienes y servicios ofrecidos por KOSMOS TIC S.A.S.</li><li>Realizar invitaciones a eventos, presentar nuevos productos y servicios o suministrar información de contacto a la fuerza comercial.</li><li>Contactar al Titular a través de medios electrónicos – SMS o chat para el envío de noticias relacionadas con campañas de fidelización o mejora de servicio.</li><li>Contactar al Titular a través de correo electrónico para el envío de conceptos, informes, extractos, estados de cuenta o facturas en relación con las obligaciones derivadas del contrato celebrado entre las partes.</li><li>Realizar procesos de gestión, administración, organización, unificación, estandarización, normalización, depuración, actualización y enriquecimiento de las bases de datos relacionadas con clientes, proveedores, empleados y terceros.</li><li>Mantener comunicación constante para informar sobre novedades, promociones o eventos relevantes.</li><li>Cumplir con los deberes legales y contractuales relacionados con el tratamiento de información.</li></ul>
+<p>En todo caso, el Titular del dato siempre tendrá la opción de revocar la autorización y/o solicitar la supresión del dato, a menos que exista un deber legal o contractual que haga imperativo conservar la información.</p>
+<h3>2. Derechos del titular</h3>
+<p>Como Titular de sus datos personales, Usted tiene los derechos previstos en la Constitución y en la Ley 1581 de 2012, especialmente los siguientes:</p>
+<ul><li>Acceder en forma gratuita a los datos proporcionados que hayan sido objeto de tratamiento.</li><li>Conocer, actualizar y rectificar su información frente a datos parciales, inexactos, incompletos, fraccionados, que induzcan a error, o a aquellos cuyo tratamiento esté prohibido o no haya sido autorizado.</li><li>Solicitar prueba de la autorización otorgada al responsable del Tratamiento.</li><li>Ser informado por el responsable del Tratamiento o el Encargado del Tratamiento, previa solicitud, respecto del uso que le ha dado a sus datos personales.</li><li>Presentar ante la Superintendencia de Industria y Comercio (SIC) quejas por infracciones a lo dispuesto en la normatividad vigente.</li><li>Revocar la autorización y/o solicitar la supresión del dato cuando en el Tratamiento no se respeten los principios, derechos y garantías constitucionales y legales. La revocatoria y/o supresión procederá cuando la Superintendencia de Industria y Comercio haya determinado que, en el tratamiento, la entidad ha incurrido en conductas contrarias a la ley y a la Constitución.</li><li>Abstenerse de responder las preguntas sobre datos sensibles o sobre datos de las niñas, niños y adolescentes. Tendrá carácter facultativo las respuestas que versen sobre datos sensibles o sobre datos de las niñas, niños y adolescentes.</li></ul>
+<p>Estos derechos los podrá ejercer a través de los canales o medios dispuestos por KOSMOS TIC S.A.S. para la atención de peticiones, consultas y reclamos, los cuales se mencionan en el punto 3 de este Aviso y en la Política de Tratamiento de Datos Personales.</p>
+<h3>3. Mecanismos para conocer la política de tratamiento</h3>
+<p>El Titular puede acceder a nuestra Política de Tratamiento de Información, la cual se encuentra publicada en medio electrónico, por ejemplo, en la página web de KOSMOS TIC S.A.S., o solicitándolo a través de los canales de contacto proporcionados. Es deber del responsable informar al titular cómo acceder o consultar la política de Tratamiento de información.</p>
+<p>Este aviso se presenta al Titular a más tardar al momento de la recolección de los datos personales, informando sobre la existencia de las políticas de tratamiento y la forma de acceder a ellas. La autorización previa, expresa e informada del Titular es un requisito indispensable para el tratamiento.</p>
+<p>KOSMOS TIC S.A.S. deberá conservar prueba de la autorización otorgada por los Titulares. El tratamiento de datos de niños, niñas y adolescentes está prohibido, salvo datos de naturaleza pública o cuando cumpla parámetros y requisitos específicos que respeten su interés superior y derechos fundamentales, y cuente con autorización del representante legal previo derecho del menor a ser escuchado.</p>
+</div>
+<div class="hd-foot"><button class="hd-no" type="button" id="hno">Cerrar</button><button class="hd-yes" type="button" id="hyes">Aceptar</button></div>
+</dialog>
 <dialog class="vdlg" id="vdlg" aria-label="Video institucional de Kosmostic"><button class="vx" type="button" id="vclose" aria-label="Cerrar video">×</button><video id="vfull" src="vid/kosmostic-institucional.mp4" poster="vid/poster.jpg" controls playsinline preload="none"></video></dialog>
 
 <section class="band light" id="servicios"><div class="wrap">
@@ -539,18 +577,19 @@ footer img{height:34px;width:auto}
 <a class="ct-wa" href="https://wa.me/573218517170?text=Hola%20Kosmostic%2C%20quiero%20una%20asesor%C3%ADa"><span class="ct-faces"><img src="img/face-oscar.jpg" alt="Oscar" style="z-index:9"><img src="img/face-simon.jpg" alt="Simon" style="z-index:8"><img src="img/face-pilar.jpg" alt="Pilar" style="z-index:7"><img src="img/face-juliana.jpg" alt="Juliana" style="z-index:6"><img src="img/face-salome.jpg" alt="Salomé" style="z-index:5"><img src="img/face-alejandro.jpg" alt="Alejandro" style="z-index:4"></span><small>VENTAS Y ASESORÍAS</small><b>WhatsApp comercial · +57 321 851 7170</b></a>
 <a class="ct-ceo" href="tel:+573046456163"><img src="img/face-oscar.jpg" alt=""><span><small>CUENTAS CORPORATIVAS · CEO</small><b>Oscar Giraldo · +57 304 645 6163</b></span></a>
 <a class="ct-ceo" href="tel:+573336025041"><span class="ct-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2M21 15a2 2 0 0 1-2 2h-1v-5h3zM3 15a2 2 0 0 0 2 2h1v-5H3z"/></svg></span><span><small>SOPORTE TÉCNICO 24/7</small><b>+57 333 602 5041</b></span></a>
+<a class="ct-ceo" href="tel:+573212239293"><span class="ct-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><small>NÚMERO INTERNACIONAL</small><b>+57 321 223 9293</b></span></a>
 <p class="ct-info">comercial@kosmostic.com · Carrera 23 # 62-16, Torres Panorama, Of. 216, Manizales</p>
 </div>
-<form class="ct-form rv" onsubmit="return false">
+<form class="ct-form rv" id="ctform" novalidate>
 <div class="ct-row"><div class="ct-f"><label for="d-name">Nombre</label><input id="d-name" type="text" autocomplete="name"></div><div class="ct-f"><label for="d-company">Empresa</label><input id="d-company" type="text" autocomplete="organization"></div></div>
 <div class="ct-row"><div class="ct-f"><label for="d-email">Email</label><input id="d-email" type="email" autocomplete="email"></div><div class="ct-f"><label for="d-phone">Celular</label><input id="d-phone" type="tel" autocomplete="tel"></div></div>
 <div class="ct-f"><label for="d-msg">¿Qué necesitas?</label><textarea id="d-msg" rows="3"></textarea></div>
-<a class="ct-send" href="https://kosmostic.bu-tic.net/forms/wtl/015a163927808390c4e90452da442ccb" target="_blank" rel="noopener">Solicitar asesoría</a>
-<p class="ct-legal">Al enviar autorizas el tratamiento de tus datos personales.</p>
+<label class="ct-ok" id="ctok"><input type="checkbox" id="d-ok" required><span>Autorizo a Kosmos TIC S.A.S. el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y declaro que leí y acepto el <button type="button" id="hopen">Aviso de tratamiento de datos personales</button></span></label>
+<button class="ct-send" type="submit">Solicitar asesoría</button>
 </form>
 </div></section>
 
-<footer><div class="wrap"><img src="img/blanco_lado.png" alt="Kosmostic"><span>+57 333 602 5041 · +1 305 330 4086 · Hecho en Manizales</span><span>© 2026 Kosmos TIC S.A.S.</span></div></footer>
+<footer><div class="wrap"><img src="img/blanco_lado.png" alt="Kosmostic"><span>+57 333 602 5041 · Internacional +57 321 223 9293 · +1 305 330 4086 · Hecho en Manizales</span><span>© 2026 Kosmos TIC S.A.S.</span></div></footer>
 
 <a class="wa" href="https://wa.me/573218517170?text=Hola%20Kosmostic%2C%20quiero%20una%20asesor%C3%ADa" aria-label="Escríbenos por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></a>
 
@@ -714,6 +753,14 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce){
 
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;var v=b.getAttribute('data-copy');var done=function(){b.textContent='Copiado';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){fallback()})}else fallback();function fallback(){var t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();done()}});
 // video institucional
+{const f=document.getElementById('ctform'),ok=document.getElementById('d-ok'),lab=document.getElementById('ctok'),d=document.getElementById('hdlg'),URL='https://kosmostic.bu-tic.net/forms/wtl/015a163927808390c4e90452da442ccb';
+const open=()=>{d.showModal();d.querySelector('.hd-body').scrollTop=0},close=()=>d.close();
+document.getElementById('hopen').addEventListener('click',e=>{e.preventDefault();open()});
+document.getElementById('hclose').addEventListener('click',close);document.getElementById('hno').addEventListener('click',close);
+document.getElementById('hyes').addEventListener('click',()=>{ok.checked=true;lab.classList.remove('err');close()});
+d.addEventListener('click',e=>{if(e.target===d)close()});
+ok.addEventListener('change',()=>{if(ok.checked)lab.classList.remove('err')});
+f.addEventListener('submit',e=>{e.preventDefault();if(!ok.checked){lab.classList.add('err');ok.focus();return}window.open(URL,'_blank','noopener')});}
 {const dlg=document.getElementById('vdlg'),v=document.getElementById('vfull'),bg=document.querySelector('.vsec .vbg');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches&&bg){bg.removeAttribute('autoplay');bg.pause()}
 document.getElementById('vopen').addEventListener('click',()=>{dlg.showModal();v.play().catch(()=>{})});
