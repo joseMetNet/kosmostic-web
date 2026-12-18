@@ -350,6 +350,34 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 .vdlg::backdrop{background:rgba(2,7,17,.9);backdrop-filter:blur(6px)}
 .vdlg video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .vx{position:absolute;right:0;top:-54px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(3,10,22,.7);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+/* ===== opiniones y recomendaciones (ES/EN) ===== */
+.fb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin:56px 0 8px;padding:clamp(22px,4vw,48px);border-radius:28px;background:linear-gradient(135deg,#15265a,#030a16);color:#fff;position:relative;overflow:hidden}
+.fb::after{content:"";position:absolute;left:-140px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,205,236,.22),transparent 65%);pointer-events:none}
+.fb-t{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.light .fb .kick{color:var(--cyan)}
+.fb-t h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-1px;color:#fff}
+.fb-t p{color:#c9d2ec;max-width:440px}
+.fb-lang{display:inline-flex;align-self:flex-start;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.fb-lang button{min-width:52px;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:#c9d2ec;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.fb-lang button[aria-pressed="true"]{background:var(--cyan);color:#05111d}
+.fb-form{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;padding:clamp(20px,3vw,32px);border-radius:22px;background:#fff;color:#0e1630;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.fb-f{display:flex;flex-direction:column;gap:6px}
+.fb-f>label,.fb-q{font-size:14px;font-weight:700;color:#0e1630}
+.fb-f select,.fb-f textarea,.fb-f input{width:100%;min-height:48px;padding:12px 14px;border:1px solid #c7cfe3;border-radius:12px;font:inherit;color:#0e1630;background:#fff;transition:border-color .2s,box-shadow .2s}
+.fb-f select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2315265a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
+.fb-f textarea{min-height:110px;resize:vertical}
+.fb-f :is(select,textarea,input):focus{outline:0;border-color:#00a5d2;box-shadow:0 0 0 3px rgba(0,205,236,.2)}
+.fb-f.err :is(select,textarea){border-color:#c0262d}
+.fb-stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px;border:0;margin:0;padding:0}
+.fb-stars input{position:absolute;opacity:0;width:1px;height:1px}
+.fb-stars label{font-size:36px;line-height:1;color:#cfd5e3;cursor:pointer;transition:color .15s,transform .15s}
+.fb-stars label:hover,.fb-stars label:hover~label,.fb-stars input:checked~label{color:#f5b301}
+.fb-stars label:hover{transform:scale(1.12)}
+.fb-stars input:focus-visible+label{outline:2px solid #00a5d2;outline-offset:3px;border-radius:6px}
+.fb-send{min-height:54px;border:0;border-radius:999px;background:#15265a;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:transform .2s,background .2s}
+.fb-send:hover{transform:translateY(-2px);background:#0e1a40}
+.fb-msg{margin:0;font-size:13px;color:#4a5578}
+@media(max-width:860px){.fb{grid-template-columns:1fr}}
 /* ===== zona de clientes ===== */
 .hb{display:flex;align-items:center;gap:10px}
 .bar .cli-btn{border:1px solid rgba(0,205,236,.45);color:#fff}
@@ -398,7 +426,7 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 <div class="hs" data-r=".56,.64"><b>6</b><span>países con clientes</span></div>
 <div class="hs" data-r=".6,.68"><b>24/7</b><span>soporte humano</span></div>
 </div>
-<div class="team-strip" data-r=".72,.82"><div class="faces"><img src="img/face-oscar.jpg" alt="Oscar"><img src="img/face-simon.jpg" alt="Simon"><img src="img/face-pilar.jpg" alt="Pilar"><img src="img/face-juliana.jpg" alt="Juliana"><img src="img/face-salome.jpg" alt="Salomé"><img src="img/face-alejandro.jpg" alt="Alejandro"></div><small><b>Oscar, Simon, Pilar, Alejandro, Juliana y Salomé</b>Personas reales te atienden desde Manizales</small></div>
+<div class="team-strip" data-r=".72,.82"><div class="faces"><img src="img/face-oscar.jpg" alt="Oscar"><img src="img/face-simon.jpg" alt="Simón"><img src="img/face-pilar.jpg" alt="Pilar"><img src="img/face-juliana.jpg" alt="Juliana"><img src="img/face-salome.jpg" alt="Salomé"><img src="img/face-alejandro.jpg" alt="Alejandro"></div><small><b>Oscar, Juliana, Simón, Alejandro, Pilar y Salomé</b>Personas reales te atienden desde Manizales</small></div>
 </div>
 <div class="gcap" data-r=".58,.68"><b>Desde Manizales hacia el mundo</b>Clientes en Colombia, Estados Unidos, España, México, Chile y Perú.</div>
 </div>
@@ -483,7 +511,7 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 <div class="head rv"><div><span class="kick">LA TRIPULACIÓN DETRÁS DE TU RED</span><h2>Conoce a las personas que responden cuando llamas</h2></div><p>El mismo equipo que diseña tu solución es el que te atiende, con nombre propio y respuesta inmediata.</p></div>
 <div class="crewgrid">
 <figure class="office2 rv"><img src="img/team-full.jpg" alt="Equipo de Kosmostic en su oficina de Manizales"><figcaption><span>Oficina Torres Panorama · Manizales</span><span>+15 años · 1.256 clientes</span></figcaption></figure>
-<div class="crewlist"><div class="crew rv"><img src="img/face-oscar.jpg" alt="Oscar, CEO"><span><b>Oscar <em>CEO</em></b><span>Lidera Kosmostic y acompaña personalmente las cuentas corporativas.</span></span></div><div class="crew rv"><img src="img/face-simon.jpg" alt="Simon, CTO"><span><b>Simon <em>CTO</em></b><span>Diseña y supervisa la infraestructura de voz y mensajería.</span></span></div><div class="crew rv"><img src="img/face-pilar.jpg" alt="Pilar, Directora Comercial"><span><b>Pilar <em>Directora Comercial</em></b><span>Te asesora para elegir la solución que tu operación necesita.</span></span></div><div class="crew rv"><img src="img/face-alejandro.jpg" alt="Alejandro Plata, Ventas"><span><b>Alejandro Plata <em>Ventas</em></b><span>Acompaña a tu empresa desde la primera conversación hasta que tu servicio está funcionando.</span></span></div><div class="crew rv"><img src="img/face-juliana.jpg" alt="Juliana, Directora Administrativa"><span><b>Juliana <em>Directora Administrativa</em></b><span>Contratos, facturación y pagos, claros y a tiempo.</span></span></div><div class="crew rv"><img src="img/face-salome.jpg" alt="Salomé, Administradora de infraestructura junior"><span><b>Salomé <em>Administradora de infraestructura junior</em></b><span>Configura, monitorea y da soporte a tu servicio.</span></span></div></div>
+<div class="crewlist"><div class="crew rv"><img src="img/face-oscar.jpg" alt="Oscar, CEO"><span><b>Oscar <em>CEO · Director Ejecutivo</em></b><span>Lidera la visión y la estrategia de Kosmostic y acompaña personalmente las cuentas corporativas.</span></span></div><div class="crew rv"><img src="img/face-juliana.jpg" alt="Juliana, CFO"><span><b>Juliana <em>CFO · Directora Financiera</em></b><span>Dirige la planificación financiera, la facturación y los pagos, claros y a tiempo.</span></span></div><div class="crew rv"><img src="img/face-simon.jpg" alt="Simón, CTO"><span><b>Simón <em>CTO · Director de Tecnología</em></b><span>Impulsa la innovación en producto e ingeniería, y supervisa la infraestructura de voz y mensajería.</span></span></div><div class="crew rv"><img src="img/face-alejandro.jpg" alt="Alejandro Plata, CIO"><span><b>Alejandro Plata <em>CIO · Director de Información</em></b><span>Gestiona los sistemas de TI, la transformación digital y la seguridad de los datos.</span></span></div><div class="crew rv"><img src="img/face-pilar.jpg" alt="Pilar, Directora Retail"><span><b>Pilar <em>Directora Retail</em></b><span>Te asesora para elegir la solución que tu operación necesita.</span></span></div><div class="crew rv"><img src="img/face-salome.jpg" alt="Salomé, Administradora de infraestructura junior"><span><b>Salomé <em>Administradora de infraestructura junior</em></b><span>Configura, monitorea y da soporte a tu servicio.</span></span></div></div></div>
 </div>
 </div></section>
 
@@ -494,6 +522,19 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 <figure class="quote rv" style="margin:0"><div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“La implementación omnicanal transformó completamente nuestra atención al cliente. Nuestros tiempos de respuesta se redujeron a la mitad.”</blockquote><figcaption><span class="ini">AA</span><span><b>Alberto Arango</b>Gerente Comercial · Zentria</span></figcaption></figure>
 </div>
 <div class="gwidget rv" id="greviews" hidden></div>
+<div class="fb rv" id="recomendaciones" lang="es">
+<div class="fb-t"><span class="kick" data-i="kick">RECOMENDACIONES Y OPINIONES</span><h2 data-i="h">¿Cómo fue tu experiencia con Kosmostic?</h2><p data-i="p">Cuéntanos qué te gustó, qué podemos mejorar o a quién nos recomendarías. Leemos cada mensaje.</p>
+<div class="fb-lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+<form class="fb-form" id="fbform" novalidate>
+<div class="fb-f" id="fb-type-f"><label for="fb-type" data-i="type">¿Qué tipo de opinión tienes?</label><select id="fb-type" required><option value="" data-i="o0">Selecciona una opción</option><option data-i="o1">Recomendación</option><option data-i="o2">Felicitación</option><option data-i="o3">Sugerencia</option><option data-i="o4">Queja o reclamo</option><option data-i="o5">Otro</option></select></div>
+<div class="fb-f" id="fb-msg-f"><label for="fb-text" data-i="msg">¿Qué quieres contarnos?</label><textarea id="fb-text" rows="3" required data-ph="msgph" placeholder="Escribe aquí tu opinión"></textarea></div>
+<div class="fb-f"><span class="fb-q" id="fb-rate-q" data-i="rate">¿Cómo calificarías a Kosmostic?</span><fieldset class="fb-stars" aria-labelledby="fb-rate-q"><input type="radio" name="fbr" id="fbr5" value="5"><label for="fbr5" title="5">★</label><input type="radio" name="fbr" id="fbr4" value="4"><label for="fbr4" title="4">★</label><input type="radio" name="fbr" id="fbr3" value="3"><label for="fbr3" title="3">★</label><input type="radio" name="fbr" id="fbr2" value="2"><label for="fbr2" title="2">★</label><input type="radio" name="fbr" id="fbr1" value="1"><label for="fbr1" title="1">★</label></fieldset></div>
+<div class="fb-f"><label for="fb-nps" data-i="nps">¿Qué tan probable es que nos recomiendes?</label><select id="fb-nps"><option value="" data-i="npso">Elige tu puntaje (0-10)</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div class="fb-f"><label for="fb-mail" data-i="mail">¿Quieres que hablemos? Déjanos tu correo.</label><input id="fb-mail" type="email" autocomplete="email" data-ph="mailph" placeholder="Correo (opcional)"></div>
+<label class="ct-ok" id="fbok-l"><input type="checkbox" id="fb-ok" required><span><span data-i="ok">Autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y acepto el</span> <button type="button" id="fb-hopen" data-i="okl">Aviso de tratamiento de datos personales</button></span></label>
+<button class="fb-send" type="submit" data-i="send">Enviar opinión</button>
+<p class="fb-msg" data-i="note">Al enviar se abre WhatsApp con tu mensaje listo para Kosmostic.</p>
+</form></div>
 
 <div class="resp" id="respaldo">
 <div class="head rv" style="margin-bottom:8px"><div><span class="kick">RESPALDO Y PRESENCIA</span><h2>Nos respaldan y nos ves en los grandes eventos del sector</h2></div><p>Programas y entidades que avalan nuestro crecimiento, y congresos internacionales de telecomunicaciones donde participamos.</p></div>
@@ -574,7 +615,7 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 <div class="ct-l rv">
 <h2>Agenda tu asesoría sin ningún costo</h2>
 <p class="ct-lead">Cuéntanos de tu operación y te proponemos la solución ideal.</p>
-<a class="ct-wa" href="https://wa.me/573218517170?text=Hola%20Kosmostic%2C%20quiero%20una%20asesor%C3%ADa"><span class="ct-faces"><img src="img/face-oscar.jpg" alt="Oscar" style="z-index:9"><img src="img/face-simon.jpg" alt="Simon" style="z-index:8"><img src="img/face-pilar.jpg" alt="Pilar" style="z-index:7"><img src="img/face-juliana.jpg" alt="Juliana" style="z-index:6"><img src="img/face-salome.jpg" alt="Salomé" style="z-index:5"><img src="img/face-alejandro.jpg" alt="Alejandro" style="z-index:4"></span><small>VENTAS Y ASESORÍAS</small><b>WhatsApp comercial · +57 321 851 7170</b></a>
+<a class="ct-wa" href="https://wa.me/573218517170?text=Hola%20Kosmostic%2C%20quiero%20una%20asesor%C3%ADa"><span class="ct-faces"><img src="img/face-oscar.jpg" alt="Oscar" style="z-index:9"><img src="img/face-simon.jpg" alt="Simón" style="z-index:8"><img src="img/face-pilar.jpg" alt="Pilar" style="z-index:7"><img src="img/face-juliana.jpg" alt="Juliana" style="z-index:6"><img src="img/face-salome.jpg" alt="Salomé" style="z-index:5"><img src="img/face-alejandro.jpg" alt="Alejandro" style="z-index:4"></span><small>VENTAS Y ASESORÍAS</small><b>WhatsApp comercial · +57 321 851 7170</b></a>
 <a class="ct-ceo" href="tel:+573212239293"><span class="ct-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><small>NÚMERO INTERNACIONAL</small><b>+57 321 223 9293</b></span></a>
 <p class="ct-info">comercial@kosmostic.com · Carrera 23 # 62-16, Torres Panorama, Of. 216, Manizales</p>
 </div>
@@ -753,12 +794,33 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 // video institucional
 {const f=document.getElementById('ctform'),ok=document.getElementById('d-ok'),lab=document.getElementById('ctok'),d=document.getElementById('hdlg'),URL='https://kosmostic.bu-tic.net/forms/wtl/015a163927808390c4e90452da442ccb';
 const open=()=>{d.showModal();d.querySelector('.hd-body').scrollTop=0},close=()=>d.close();
-document.getElementById('hopen').addEventListener('click',e=>{e.preventDefault();open()});
+document.getElementById('hopen').addEventListener('click',e=>{e.preventDefault();window.__hdT=ok;open()});
 document.getElementById('hclose').addEventListener('click',close);document.getElementById('hno').addEventListener('click',close);
-document.getElementById('hyes').addEventListener('click',()=>{ok.checked=true;lab.classList.remove('err');close()});
+document.getElementById('hyes').addEventListener('click',()=>{const t=window.__hdT||ok;t.checked=true;t.closest('label').classList.remove('err');window.__hdT=null;close()});
+window.__hdOpen=open;
 d.addEventListener('click',e=>{if(e.target===d)close()});
 ok.addEventListener('change',()=>{if(ok.checked)lab.classList.remove('err')});
 f.addEventListener('submit',e=>{e.preventDefault();if(!ok.checked){lab.classList.add('err');ok.focus();return}window.open(URL,'_blank','noopener')});}
+{const T={es:{kick:'RECOMENDACIONES Y OPINIONES',h:'¿Cómo fue tu experiencia con Kosmostic?',p:'Cuéntanos qué te gustó, qué podemos mejorar o a quién nos recomendarías. Leemos cada mensaje.',type:'¿Qué tipo de opinión tienes?',o0:'Selecciona una opción',o1:'Recomendación',o2:'Felicitación',o3:'Sugerencia',o4:'Queja o reclamo',o5:'Otro',msg:'¿Qué quieres contarnos?',msgph:'Escribe aquí tu opinión',rate:'¿Cómo calificarías a Kosmostic?',nps:'¿Qué tan probable es que nos recomiendes?',npso:'Elige tu puntaje (0-10)',mail:'¿Quieres que hablemos? Déjanos tu correo.',mailph:'Correo (opcional)',ok:'Autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y acepto el',okl:'Aviso de tratamiento de datos personales',send:'Enviar opinión',note:'Al enviar se abre WhatsApp con tu mensaje listo para Kosmostic.',
+w:['Hola Kosmostic, les dejo mi opinión:','Tipo','Mensaje','Calificación','Probabilidad de recomendarlos','Correo','Sin calificar']},
+en:{kick:'REVIEWS AND RECOMMENDATIONS',h:'How was your experience with Kosmostic?',p:'Tell us what you liked, what we can improve or who you would recommend us to. We read every message.',type:'What kind of feedback do you have?',o0:'Select an option',o1:'Recommendation',o2:'Compliment',o3:'Suggestion',o4:'Complaint',o5:'Other',msg:"What's on your mind?",msgph:'Write your feedback here',rate:'How would you rate Kosmostic?',nps:'How likely are you to recommend us?',npso:'Select your score (0-10)',mail:'Would you like to talk more? Leave your email.',mailph:'Email (optional)',ok:'I authorize the processing of my personal data under Colombian Law 1581 of 2012 and accept the',okl:'Personal Data Processing Notice (in Spanish)',send:'Send feedback',note:'Sending opens WhatsApp with your message ready for Kosmostic.',
+w:['Hi Kosmostic, here is my feedback:','Type','Message','Rating','Likelihood to recommend','Email','Not rated']}};
+const box=document.getElementById('recomendaciones'),f=document.getElementById('fbform');let L='es';
+const setL=l=>{L=l;box.lang=l;box.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T[l][e.dataset.i]});box.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=T[l][e.dataset.ph]});box.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l))};
+box.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.lang)));
+const ok=document.getElementById('fb-ok'),okl=document.getElementById('fbok-l');
+document.getElementById('fb-hopen').addEventListener('click',e=>{e.preventDefault();window.__hdT=ok;window.__hdOpen&&window.__hdOpen()});
+ok.addEventListener('change',()=>{if(ok.checked)okl.classList.remove('err')});
+['fb-type','fb-text'].forEach(id=>document.getElementById(id).addEventListener('input',e=>e.target.parentElement.classList.remove('err')));
+f.addEventListener('submit',e=>{e.preventDefault();const ty=document.getElementById('fb-type'),tx=document.getElementById('fb-text');let bad=null;
+if(!ty.value){ty.parentElement.classList.add('err');bad=bad||ty}
+if(!tx.value.trim()){tx.parentElement.classList.add('err');bad=bad||tx}
+if(!ok.checked){okl.classList.add('err');bad=bad||ok}
+if(bad){bad.focus();return}
+const w=T[L].w,r=(f.querySelector('input[name=fbr]:checked')||{}).value,n=document.getElementById('fb-nps').value,m=document.getElementById('fb-mail').value.trim();
+const lines=[w[0],'',w[1]+': '+ty.options[ty.selectedIndex].text,w[2]+': '+tx.value.trim(),w[3]+': '+(r?('★'.repeat(r)+' ('+r+'/5)'):w[6])];
+if(n!=='')lines.push(w[4]+': '+n+'/10');if(m)lines.push(w[5]+': '+m);
+window.open('https://wa.me/573218517170?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')});}
 {const dlg=document.getElementById('vdlg'),v=document.getElementById('vfull'),bg=document.querySelector('.vsec .vbg');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches&&bg){bg.removeAttribute('autoplay');bg.pause()}
 document.getElementById('vopen').addEventListener('click',()=>{dlg.showModal();v.play().catch(()=>{})});
