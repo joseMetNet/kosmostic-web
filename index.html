@@ -433,6 +433,7 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 @media(max-width:600px){.cli-btn span{display:none}.bar .cli-btn{padding:0 12px}.bar .btn.main{padding:0 12px;white-space:nowrap}.vplay{width:100px;height:100px}.vin{padding:90px 20px}.cli-card{padding:16px;gap:14px}.cli-ic{width:48px;height:48px;border-radius:14px}.cli-ic svg{width:24px;height:24px}.cli-card b{font-size:18px}.cli-card i{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*:not(.lmq-t){animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media(max-width:420px){.bar{gap:10px;padding:12px 14px}.bar img{height:32px}.hb{gap:8px}.bar .btn.main{font-size:13px;padding:0 12px}.bar .cli-btn{padding:0 10px}}
+.ct-st{margin:12px 0 0;font-size:14px;font-weight:600;color:#0a7a4f;min-height:0}.ct-st:empty{display:none}.ct-st.bad{color:#c0392b}.ct-form input.bad,.ct-form textarea.bad{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}.ct-form .ct-send:disabled{opacity:.7;cursor:wait}
 </style>
 </head>
 <body>
@@ -678,6 +679,7 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 <div class="ct-f"><label for="d-msg">¿Qué necesitas?</label><textarea id="d-msg" rows="3"></textarea></div>
 <label class="ct-ok" id="ctok"><input type="checkbox" id="d-ok" required><span>Autorizo a Kosmos TIC S.A.S. el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y declaro que leí y acepto el <button type="button" id="hopen">Aviso de tratamiento de datos personales</button></span></label>
 <button class="ct-send" type="submit">Solicitar asesoría</button>
+<p class="ct-st" id="ctst" role="status" aria-live="polite"></p>
 </form>
 </div></section>
 
@@ -859,7 +861,22 @@ document.getElementById('hyes').addEventListener('click',()=>{const t=window.__h
 window.__hdOpen=open;
 d.addEventListener('click',e=>{if(e.target===d)close()});
 ok.addEventListener('change',()=>{if(ok.checked)lab.classList.remove('err')});
-f.addEventListener('submit',e=>{e.preventDefault();if(!ok.checked){lab.classList.add('err');ok.focus();return}window.open(URL,'_blank','noopener')});}
+const st=document.getElementById('ctst'),btn=f.querySelector('.ct-send'),$=id=>document.getElementById(id).value.trim();
+const say=(t,bad)=>{st.textContent=t;st.className='ct-st'+(bad?' bad':'')};
+f.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',()=>{i.classList.remove('bad');if(st.classList.contains('bad'))say('')}));
+f.addEventListener('submit',async e=>{e.preventDefault();
+ const name=$('d-name'),mail=$('d-email'),tel=$('d-phone'),co=$('d-company'),msg=$('d-msg');
+ if(!name){document.getElementById('d-name').classList.add('bad');document.getElementById('d-name').focus();say('Escribe tu nombre.',1);return}
+ if(!mail&&!tel){document.getElementById('d-email').classList.add('bad');document.getElementById('d-email').focus();say('Déjanos un email o un celular para contactarte.',1);return}
+ if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){document.getElementById('d-email').classList.add('bad');document.getElementById('d-email').focus();say('Revisa el email.',1);return}
+ if(!ok.checked){lab.classList.add('err');ok.focus();say('Debes autorizar el tratamiento de datos para enviar.',1);return}
+ const fd=new FormData();fd.append('key',URL.split('/').pop());fd.append('name',name);fd.append('email',mail);fd.append('phonenumber',tel);fd.append('company',co);
+ fd.append('description',(msg||'Solicitud de asesoría')+'\n\n— Enviado desde la página web. Autorizó tratamiento de datos (Ley 1581 de 2012).');
+ btn.disabled=true;btn.textContent='Enviando…';say('');
+ try{await fetch(URL,{method:'POST',mode:'no-cors',body:fd});
+  f.reset();f.classList.add('sent');say('¡Gracias, '+name.split(' ')[0]+'! Recibimos tu solicitud y un asesor te contactará muy pronto.');
+ }catch(err){say('No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.',1)}
+ btn.disabled=false;btn.textContent='Solicitar asesoría'});}
 {const T={es:{kick:'RECOMENDACIONES Y OPINIONES',h:'¿Cómo fue tu experiencia con Kosmostic?',p:'Cuéntanos qué te gustó, qué podemos mejorar o a quién nos recomendarías. Leemos cada mensaje.',type:'¿Qué tipo de opinión tienes?',o0:'Selecciona una opción',o1:'Recomendación',o2:'Felicitación',o3:'Sugerencia',o4:'Queja o reclamo',o5:'Otro',msg:'¿Qué quieres contarnos?',msgph:'Escribe aquí tu opinión',rate:'¿Cómo calificarías a Kosmostic?',nps:'¿Qué tan probable es que nos recomiendes?',npso:'Elige tu puntaje (0-10)',mail:'¿Quieres que hablemos? Déjanos tu correo.',mailph:'Correo (opcional)',ok:'Autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 y acepto el',okl:'Aviso de tratamiento de datos personales',send:'Enviar opinión',note:'Al enviar se abre WhatsApp con tu mensaje listo para Kosmostic.',
 w:['Hola Kosmostic, les dejo mi opinión:','Tipo','Mensaje','Calificación','Probabilidad de recomendarlos','Correo','Sin calificar']},
 en:{kick:'REVIEWS AND RECOMMENDATIONS',h:'How was your experience with Kosmostic?',p:'Tell us what you liked, what we can improve or who you would recommend us to. We read every message.',type:'What kind of feedback do you have?',o0:'Select an option',o1:'Recommendation',o2:'Compliment',o3:'Suggestion',o4:'Complaint',o5:'Other',msg:"What's on your mind?",msgph:'Write your feedback here',rate:'How would you rate Kosmostic?',nps:'How likely are you to recommend us?',npso:'Select your score (0-10)',mail:'Would you like to talk more? Leave your email.',mailph:'Email (optional)',ok:'I authorize the processing of my personal data under Colombian Law 1581 of 2012 and accept the',okl:'Personal Data Processing Notice (in Spanish)',send:'Send feedback',note:'Sending opens WhatsApp with your message ready for Kosmostic.',
