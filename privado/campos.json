@@ -1,0 +1,3868 @@
+{
+ "secciones": [
+  {
+   "id": "hdr",
+   "nombre": "Encabezado y menú",
+   "claves": [
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k5",
+    "k6",
+    "k7",
+    "k8",
+    "k9",
+    "k10"
+   ]
+  },
+  {
+   "id": "inicio",
+   "nombre": "Portada (globo)",
+   "claves": [
+    "k11",
+    "k12",
+    "k13",
+    "k14",
+    "k15",
+    "k16",
+    "k17",
+    "k18",
+    "k19",
+    "k20",
+    "k21",
+    "k22",
+    "k23",
+    "k24",
+    "k25",
+    "k26",
+    "k27",
+    "k28",
+    "k29",
+    "k30",
+    "k31",
+    "k32",
+    "k33",
+    "k34",
+    "k35"
+   ]
+  },
+  {
+   "id": "video",
+   "nombre": "Video institucional",
+   "claves": [
+    "k36",
+    "k37",
+    "k38",
+    "k39"
+   ]
+  },
+  {
+   "id": "hdlg",
+   "nombre": "Aviso de datos personales",
+   "claves": [
+    "k40",
+    "k41",
+    "k42",
+    "k43",
+    "k44",
+    "k45",
+    "k46",
+    "k47",
+    "k48",
+    "k49",
+    "k50",
+    "k51",
+    "k52",
+    "k53",
+    "k54",
+    "k55",
+    "k56",
+    "k57",
+    "k58",
+    "k59",
+    "k60",
+    "k61",
+    "k62",
+    "k63",
+    "k64",
+    "k65",
+    "k66",
+    "k67",
+    "k68",
+    "k69"
+   ]
+  },
+  {
+   "id": "servicios",
+   "nombre": "Servicios e industrias",
+   "claves": [
+    "k70",
+    "k71",
+    "k72",
+    "k73",
+    "k74",
+    "k246",
+    "k247",
+    "k248",
+    "k249",
+    "k250",
+    "k251",
+    "k252",
+    "k253",
+    "k254",
+    "k255",
+    "k256",
+    "k257",
+    "k258"
+   ]
+  },
+  {
+   "id": "pasos",
+   "nombre": "Cómo empezar",
+   "claves": [
+    "k75",
+    "k76",
+    "k77",
+    "k78",
+    "k79",
+    "k80",
+    "k81",
+    "k82",
+    "k83",
+    "k84",
+    "k85",
+    "k86",
+    "k87"
+   ]
+  },
+  {
+   "id": "nosotros",
+   "nombre": "Misión, visión y propósito",
+   "claves": [
+    "k88",
+    "k89",
+    "k90",
+    "k91",
+    "k92",
+    "k93",
+    "k94",
+    "k95",
+    "k96",
+    "k97",
+    "k98"
+   ]
+  },
+  {
+   "id": "valor",
+   "nombre": "Propuesta de valor",
+   "claves": [
+    "k99",
+    "k100"
+   ]
+  },
+  {
+   "id": "equipo",
+   "nombre": "Equipo",
+   "claves": [
+    "k101",
+    "k102",
+    "k103",
+    "k104",
+    "k105",
+    "k106",
+    "k107",
+    "k108",
+    "k109",
+    "k110",
+    "k111",
+    "k112",
+    "k113",
+    "k114",
+    "k115",
+    "k116",
+    "k117",
+    "k118",
+    "k119",
+    "k120",
+    "k121",
+    "k122",
+    "k123",
+    "k124"
+   ]
+  },
+  {
+   "id": "opiniones",
+   "nombre": "Opiniones, respaldo y eventos",
+   "claves": [
+    "k125",
+    "k126",
+    "k127",
+    "k128",
+    "k129",
+    "k130",
+    "k131",
+    "k132",
+    "k133",
+    "k134",
+    "k135",
+    "k136",
+    "k137",
+    "k138",
+    "k139",
+    "k140",
+    "k141",
+    "k142",
+    "k143",
+    "k144",
+    "k145",
+    "k146",
+    "k147",
+    "k148",
+    "k149",
+    "k150",
+    "k151",
+    "k152",
+    "k153"
+   ]
+  },
+  {
+   "id": "faq",
+   "nombre": "Preguntas frecuentes",
+   "claves": [
+    "k154"
+   ]
+  },
+  {
+   "id": "clientes",
+   "nombre": "Zona de clientes",
+   "claves": [
+    "k155",
+    "k156",
+    "k157",
+    "k158",
+    "k159",
+    "k160",
+    "k161",
+    "k162",
+    "k163"
+   ]
+  },
+  {
+   "id": "pagos",
+   "nombre": "Medios de pago",
+   "claves": [
+    "k164",
+    "k165",
+    "k166",
+    "k167",
+    "k168",
+    "k169",
+    "k170",
+    "k171",
+    "k172",
+    "k173",
+    "k174",
+    "k175",
+    "k176",
+    "k177",
+    "k178",
+    "k179",
+    "k180",
+    "k181",
+    "k182",
+    "k183",
+    "k184",
+    "k185",
+    "k186",
+    "k187",
+    "k188",
+    "k189",
+    "k190",
+    "k191",
+    "k192",
+    "k193",
+    "k194",
+    "k195",
+    "k196",
+    "k197",
+    "k198",
+    "k199",
+    "k200",
+    "k201",
+    "k202",
+    "k203",
+    "k204",
+    "k205",
+    "k206",
+    "k207",
+    "k208",
+    "k209",
+    "k210",
+    "k211",
+    "k212",
+    "k213",
+    "k214",
+    "k215",
+    "k216",
+    "k217",
+    "k218",
+    "k219"
+   ]
+  },
+  {
+   "id": "contacto",
+   "nombre": "Contacto",
+   "claves": [
+    "k220",
+    "k221",
+    "k222",
+    "k223",
+    "k224",
+    "k225",
+    "k226",
+    "k227",
+    "k228",
+    "k229",
+    "k230",
+    "k231",
+    "k232",
+    "k233",
+    "k234",
+    "k235",
+    "k236",
+    "k237"
+   ]
+  },
+  {
+   "id": "pie",
+   "nombre": "Pie de página",
+   "claves": [
+    "k238",
+    "k239",
+    "k240",
+    "k241",
+    "k242",
+    "k243",
+    "k244"
+   ]
+  },
+  {
+   "id": "otros",
+   "nombre": "Botón de WhatsApp y otros",
+   "claves": [
+    "k245"
+   ]
+  }
+ ],
+ "campos": {
+  "k1": {
+   "clave": "k1",
+   "tag": "img",
+   "sec": "hdr",
+   "campos": {
+    "src": {
+     "es": "img/blanco_lado.png"
+    },
+    "alt": {
+     "es": "Kosmostic",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k2": {
+   "clave": "k2",
+   "tag": "a",
+   "sec": "hdr",
+   "campos": {
+    "texto": {
+     "es": "Servicios",
+     "en": "Services",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k3": {
+   "clave": "k3",
+   "tag": "a",
+   "sec": "hdr",
+   "campos": {
+    "texto": {
+     "es": "Nosotros",
+     "en": "About us",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k4": {
+   "clave": "k4",
+   "tag": "a",
+   "sec": "hdr",
+   "campos": {
+    "texto": {
+     "es": "Equipo",
+     "en": "Team",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k5": {
+   "clave": "k5",
+   "tag": "a",
+   "sec": "hdr",
+   "campos": {
+    "texto": {
+     "es": "Opiniones",
+     "en": "Reviews",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k6": {
+   "clave": "k6",
+   "tag": "a",
+   "sec": "hdr",
+   "campos": {
+    "texto": {
+     "es": "Preguntas",
+     "en": "FAQ",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k7": {
+   "clave": "k7",
+   "tag": "a",
+   "sec": "hdr",
+   "campos": {
+    "texto": {
+     "es": "Pagos",
+     "en": "Payments",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k8": {
+   "clave": "k8",
+   "tag": "a",
+   "sec": "hdr",
+   "campos": {
+    "texto": {
+     "es": "Contacto",
+     "en": "Contact",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k9": {
+   "clave": "k9",
+   "tag": "span",
+   "sec": "hdr",
+   "campos": {
+    "texto": {
+     "es": "Clientes",
+     "en": "Clients",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k10": {
+   "clave": "k10",
+   "tag": "a",
+   "sec": "hdr",
+   "campos": {
+    "texto": {
+     "es": "Asesoría sin costo",
+     "en": "Free consultation",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k11": {
+   "clave": "k11",
+   "tag": "span",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "Te atiendo ya",
+     "en": "We answer now",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k12": {
+   "clave": "k12",
+   "tag": "span",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "Te soluciono ya",
+     "en": "We solve it now",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k13": {
+   "clave": "k13",
+   "tag": "span",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "+15 AÑOS · HECHO EN MANIZALES · 6 PAÍSES",
+     "en": "15+ YEARS · MADE IN MANIZALES · 6 COUNTRIES",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k14": {
+   "clave": "k14",
+   "tag": "p",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "Desliza para conocer la red",
+     "en": "Scroll to explore the network",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k15": {
+   "clave": "k15",
+   "tag": "span",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "TE ATIENDO YA · TE SOLUCIONO YA",
+     "en": "WE ANSWER NOW · WE SOLVE IT NOW",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k16": {
+   "clave": "k16",
+   "tag": "h1",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "Conectamos tu empresa *con el mundo.*",
+     "en": "We connect your business *to the world.*",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título principal"
+  },
+  "k17": {
+   "clave": "k17",
+   "tag": "p",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "Telefonía IP, troncales SIP, números virtuales, mensajería masiva y omnicanalidad, con un equipo humano que responde 24/7.",
+     "en": "IP telephony, SIP trunks, virtual numbers, bulk messaging and omnichannel, with a human team that answers 24/7.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k18": {
+   "clave": "k18",
+   "tag": "a",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "Agenda tu asesoría sin costo",
+     "en": "Book your free consultation",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k19": {
+   "clave": "k19",
+   "tag": "a",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "Ver servicios",
+     "en": "See services",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k20": {
+   "clave": "k20",
+   "tag": "b",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "+15",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k21": {
+   "clave": "k21",
+   "tag": "span",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "años de experiencia",
+     "en": "years of experience",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k22": {
+   "clave": "k22",
+   "tag": "b",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "1.256",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k23": {
+   "clave": "k23",
+   "tag": "span",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "clientes atendidos",
+     "en": "clients served",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k24": {
+   "clave": "k24",
+   "tag": "b",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "6",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k25": {
+   "clave": "k25",
+   "tag": "span",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "países confían en nosotros y vamos por más",
+     "en": "countries trust us, and we're going for more",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k26": {
+   "clave": "k26",
+   "tag": "b",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "24/7",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k27": {
+   "clave": "k27",
+   "tag": "span",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "soporte humano del que nos sentimos orgullosos",
+     "en": "human support we're proud of",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k28": {
+   "clave": "k28",
+   "tag": "img",
+   "sec": "inicio",
+   "campos": {
+    "src": {
+     "es": "img/face-oscar.jpg"
+    },
+    "alt": {
+     "es": "Oscar",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k29": {
+   "clave": "k29",
+   "tag": "img",
+   "sec": "inicio",
+   "campos": {
+    "src": {
+     "es": "img/face-simon.jpg"
+    },
+    "alt": {
+     "es": "Simón",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k30": {
+   "clave": "k30",
+   "tag": "img",
+   "sec": "inicio",
+   "campos": {
+    "src": {
+     "es": "img/face-pilar.jpg"
+    },
+    "alt": {
+     "es": "Pilar",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k31": {
+   "clave": "k31",
+   "tag": "img",
+   "sec": "inicio",
+   "campos": {
+    "src": {
+     "es": "img/face-juliana.jpg"
+    },
+    "alt": {
+     "es": "Juliana",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k32": {
+   "clave": "k32",
+   "tag": "img",
+   "sec": "inicio",
+   "campos": {
+    "src": {
+     "es": "img/face-salome.jpg"
+    },
+    "alt": {
+     "es": "Salomé",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k33": {
+   "clave": "k33",
+   "tag": "img",
+   "sec": "inicio",
+   "campos": {
+    "src": {
+     "es": "img/face-alejandro.jpg"
+    },
+    "alt": {
+     "es": "Alejandro",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k34": {
+   "clave": "k34",
+   "tag": "small",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "**Oscar, Juliana, Simón, Alejandro, Pilar y Salomé**Personas reales te atienden desde Manizales",
+     "en": "**Oscar, Juliana, Simón, Alejandro, Pilar and Salomé**Real people serve you from Manizales",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto pequeño"
+  },
+  "k35": {
+   "clave": "k35",
+   "tag": "div",
+   "sec": "inicio",
+   "campos": {
+    "texto": {
+     "es": "**Desde Manizales hacia el mundo**Clientes en Colombia, Estados Unidos, España, México, Chile y Perú.",
+     "en": "**From Manizales to the world**Clients in Colombia, the United States, Spain, Mexico, Chile and Peru.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k36": {
+   "clave": "k36",
+   "tag": "span",
+   "sec": "video",
+   "campos": {
+    "texto": {
+     "es": "VIDEO INSTITUCIONAL",
+     "en": "CORPORATE VIDEO",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k37": {
+   "clave": "k37",
+   "tag": "h2",
+   "sec": "video",
+   "campos": {
+    "texto": {
+     "es": "Un universo de comunicaciones *para conectar y transformar*",
+     "en": "A universe of communications *to connect and transform*",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k38": {
+   "clave": "k38",
+   "tag": "p",
+   "sec": "video",
+   "campos": {
+    "texto": {
+     "es": "Más de 15 años conectando empresas en 6 países. Conoce en menos de dos minutos cómo trabajamos.",
+     "en": "Over 15 years connecting businesses in 6 countries. See how we work in under two minutes.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k39": {
+   "clave": "k39",
+   "tag": "span",
+   "sec": "video",
+   "campos": {
+    "texto": {
+     "es": "VER VIDEO · 1:40",
+     "en": "WATCH VIDEO · 1:40",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k40": {
+   "clave": "k40",
+   "tag": "h2",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Aviso de manejo y tratamiento de datos personales",
+     "en": "Personal data processing notice",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k41": {
+   "clave": "k41",
+   "tag": "small",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "KOSMOS TIC S.A.S. · Conforme a la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013",
+     "en": "KOSMOS TIC S.A.S. · In accordance with Colombian Statutory Law 1581 of 2012 and Decree 1377 of 2013",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto pequeño"
+  },
+  "k42": {
+   "clave": "k42",
+   "tag": "p",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "El presente Aviso de Privacidad establece los términos y condiciones en virtud de los cuales KOSMOS TIC SOCIEDAD POR ACCIONES SIMPLIFICADAS, Sigla KOSMOS TIC S.A.S., identificada con NIT: 901781888-1, con domicilio en la CRA 23 # 62 – 16 Edificio Torres Panorama Oficina 216 en el municipio de Manizales, Caldas, correo electrónico comercial@kosmostic.com y teléfono 3046456163, realizará el tratamiento de sus datos personales.",
+     "en": "This Privacy Notice sets out the terms and conditions under which KOSMOS TIC SOCIEDAD POR ACCIONES SIMPLIFICADAS (KOSMOS TIC S.A.S.), tax ID (NIT) 901781888-1, located at CRA 23 # 62 – 16, Torres Panorama Building, Office 216, Manizales, Caldas, Colombia, email comercial@kosmostic.com and phone 3046456163, will process your personal data.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k43": {
+   "clave": "k43",
+   "tag": "p",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Este aviso se presenta en cumplimiento a lo dispuesto en el marco normativo existente en Colombia para la gestión y administración de datos personales, especialmente la Ley 1581 de 2012 y su Decreto reglamentario 1377 de 2013.",
+     "en": "This notice is issued in compliance with Colombian regulations on personal data management, especially Law 1581 of 2012 and its regulatory Decree 1377 of 2013.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k44": {
+   "clave": "k44",
+   "tag": "h3",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "1. Tratamiento y finalidad",
+     "en": "1. Processing and purpose",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k45": {
+   "clave": "k45",
+   "tag": "p",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "El Tratamiento que realizará KOSMOS TIC S.A.S. con la información personal será la recolección, almacenamiento, uso, circulación, supresión, compartir, actualizar, corregir y transmitir datos. Dicho tratamiento se efectuará para efectos de cumplir con las finalidades establecidas por la ley y el desarrollo del objeto social de la compañía. Las finalidades del tratamiento son:",
+     "en": "KOSMOS TIC S.A.S. will collect, store, use, circulate, delete, share, update, correct and transmit personal information. This processing is carried out to fulfil the purposes established by law and the company's corporate purpose. The purposes of processing are:",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k46": {
+   "clave": "k46",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Efectuar las gestiones pertinentes para el desarrollo del objeto social de la compañía en lo que tiene que ver con el cumplimiento del objeto del contrato o acuerdo de servicio celebrado con el Titular de la información.",
+     "en": "Carry out the actions needed for the company's corporate purpose regarding the performance of the contract or service agreement entered into with the data subject.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k47": {
+   "clave": "k47",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Gestionar trámites, solicitudes, quejas y reclamos.",
+     "en": "Handle procedures, requests, complaints and claims.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k48": {
+   "clave": "k48",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Efectuar encuestas de satisfacción respecto de los bienes y servicios ofrecidos por KOSMOS TIC S.A.S.",
+     "en": "Conduct satisfaction surveys about the goods and services offered by KOSMOS TIC S.A.S.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k49": {
+   "clave": "k49",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Realizar invitaciones a eventos, presentar nuevos productos y servicios o suministrar información de contacto a la fuerza comercial.",
+     "en": "Send invitations to events, present new products and services, or provide contact information to the sales team.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k50": {
+   "clave": "k50",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Contactar al Titular a través de medios electrónicos – SMS o chat para el envío de noticias relacionadas con campañas de fidelización o mejora de servicio.",
+     "en": "Contact the data subject by electronic means (SMS or chat) to send news about loyalty campaigns or service improvements.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k51": {
+   "clave": "k51",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Contactar al Titular a través de correo electrónico para el envío de conceptos, informes, extractos, estados de cuenta o facturas en relación con las obligaciones derivadas del contrato celebrado entre las partes.",
+     "en": "Contact the data subject by email to send opinions, reports, statements, account statements or invoices related to the obligations arising from the contract between the parties.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k52": {
+   "clave": "k52",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Realizar procesos de gestión, administración, organización, unificación, estandarización, normalización, depuración, actualización y enriquecimiento de las bases de datos relacionadas con clientes, proveedores, empleados y terceros.",
+     "en": "Manage, administer, organize, unify, standardize, normalize, clean, update and enrich databases of clients, suppliers, employees and third parties.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k53": {
+   "clave": "k53",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Mantener comunicación constante para informar sobre novedades, promociones o eventos relevantes.",
+     "en": "Maintain ongoing communication about news, promotions or relevant events.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k54": {
+   "clave": "k54",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Cumplir con los deberes legales y contractuales relacionados con el tratamiento de información.",
+     "en": "Comply with legal and contractual duties related to data processing.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k55": {
+   "clave": "k55",
+   "tag": "p",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "En todo caso, el Titular del dato siempre tendrá la opción de revocar la autorización y/o solicitar la supresión del dato, a menos que exista un deber legal o contractual que haga imperativo conservar la información.",
+     "en": "In any case, the data subject may always revoke the authorization and/or request deletion of the data, unless a legal or contractual duty requires the information to be kept.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k56": {
+   "clave": "k56",
+   "tag": "h3",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "2. Derechos del titular",
+     "en": "2. Rights of the data subject",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k57": {
+   "clave": "k57",
+   "tag": "p",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Como Titular de sus datos personales, Usted tiene los derechos previstos en la Constitución y en la Ley 1581 de 2012, especialmente los siguientes:",
+     "en": "As the owner of your personal data, you have the rights set out in the Colombian Constitution and Law 1581 of 2012, especially the following:",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k58": {
+   "clave": "k58",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Acceder en forma gratuita a los datos proporcionados que hayan sido objeto de tratamiento.",
+     "en": "Access, free of charge, the data provided that has been processed.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k59": {
+   "clave": "k59",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Conocer, actualizar y rectificar su información frente a datos parciales, inexactos, incompletos, fraccionados, que induzcan a error, o a aquellos cuyo tratamiento esté prohibido o no haya sido autorizado.",
+     "en": "Know, update and correct your information when it is partial, inaccurate, incomplete, fragmented or misleading, or when its processing is prohibited or has not been authorized.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k60": {
+   "clave": "k60",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Solicitar prueba de la autorización otorgada al responsable del Tratamiento.",
+     "en": "Request proof of the authorization given to the data controller.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k61": {
+   "clave": "k61",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Ser informado por el responsable del Tratamiento o el Encargado del Tratamiento, previa solicitud, respecto del uso que le ha dado a sus datos personales.",
+     "en": "Be informed by the data controller or processor, upon request, about how your personal data has been used.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k62": {
+   "clave": "k62",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Presentar ante la Superintendencia de Industria y Comercio (SIC) quejas por infracciones a lo dispuesto en la normatividad vigente.",
+     "en": "File complaints with the Superintendence of Industry and Commerce (SIC) for violations of current regulations.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k63": {
+   "clave": "k63",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Revocar la autorización y/o solicitar la supresión del dato cuando en el Tratamiento no se respeten los principios, derechos y garantías constitucionales y legales. La revocatoria y/o supresión procederá cuando la Superintendencia de Industria y Comercio haya determinado que, en el tratamiento, la entidad ha incurrido en conductas contrarias a la ley y a la Constitución.",
+     "en": "Revoke the authorization and/or request deletion of the data when processing does not respect constitutional and legal principles, rights and guarantees. Revocation and/or deletion will apply when the Superintendence of Industry and Commerce has determined that the entity acted contrary to the law and the Constitution.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k64": {
+   "clave": "k64",
+   "tag": "li",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Abstenerse de responder las preguntas sobre datos sensibles o sobre datos de las niñas, niños y adolescentes. Tendrá carácter facultativo las respuestas que versen sobre datos sensibles o sobre datos de las niñas, niños y adolescentes.",
+     "en": "Refrain from answering questions about sensitive data or data about children and adolescents. Answers about sensitive data or data about children and adolescents are optional.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Elemento de lista"
+  },
+  "k65": {
+   "clave": "k65",
+   "tag": "p",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Estos derechos los podrá ejercer a través de los canales o medios dispuestos por KOSMOS TIC S.A.S. para la atención de peticiones, consultas y reclamos, los cuales se mencionan en el punto 3 de este Aviso y en la Política de Tratamiento de Datos Personales.",
+     "en": "You may exercise these rights through the channels KOSMOS TIC S.A.S. provides for requests, inquiries and claims, listed in section 3 of this Notice and in the Personal Data Processing Policy.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k66": {
+   "clave": "k66",
+   "tag": "h3",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "3. Mecanismos para conocer la política de tratamiento",
+     "en": "3. How to access the processing policy",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k67": {
+   "clave": "k67",
+   "tag": "p",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "El Titular puede acceder a nuestra Política de Tratamiento de Información, la cual se encuentra publicada en medio electrónico, por ejemplo, en la página web de KOSMOS TIC S.A.S., o solicitándolo a través de los canales de contacto proporcionados. Es deber del responsable informar al titular cómo acceder o consultar la política de Tratamiento de información.",
+     "en": "The data subject can access our Information Processing Policy, published electronically (for example, on the KOSMOS TIC S.A.S. website), or request it through the contact channels provided. The controller must inform the data subject how to access or consult the policy.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k68": {
+   "clave": "k68",
+   "tag": "p",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "Este aviso se presenta al Titular a más tardar al momento de la recolección de los datos personales, informando sobre la existencia de las políticas de tratamiento y la forma de acceder a ellas. La autorización previa, expresa e informada del Titular es un requisito indispensable para el tratamiento.",
+     "en": "This notice is presented to the data subject no later than when the personal data is collected, informing them of the processing policies and how to access them. The prior, express and informed authorization of the data subject is an essential requirement for processing.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k69": {
+   "clave": "k69",
+   "tag": "p",
+   "sec": "hdlg",
+   "campos": {
+    "texto": {
+     "es": "KOSMOS TIC S.A.S. deberá conservar prueba de la autorización otorgada por los Titulares. El tratamiento de datos de niños, niñas y adolescentes está prohibido, salvo datos de naturaleza pública o cuando cumpla parámetros y requisitos específicos que respeten su interés superior y derechos fundamentales, y cuente con autorización del representante legal previo derecho del menor a ser escuchado.",
+     "en": "KOSMOS TIC S.A.S. must keep proof of the authorization given by data subjects. Processing data of children and adolescents is prohibited, except for public data or when specific requirements are met that respect their best interests and fundamental rights, with authorization from their legal representative and after the minor has been heard.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k70": {
+   "clave": "k70",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "SERVICIOS",
+     "en": "SERVICES",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k71": {
+   "clave": "k71",
+   "tag": "h2",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Elige lo que necesitas. Todo funciona junto.",
+     "en": "Choose what you need. It all works together.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k72": {
+   "clave": "k72",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "INDUSTRIAS",
+     "en": "INDUSTRIES",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k73": {
+   "clave": "k73",
+   "tag": "h3",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Industrias que confían en Kosmostic",
+     "en": "Industries that trust Kosmostic",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k74": {
+   "clave": "k74",
+   "tag": "p",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Acompañamos operaciones de comunicación en sectores muy distintos, cada uno con sus propios retos.",
+     "en": "We support communication operations in very different sectors, each with its own challenges.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k246": {
+   "clave": "k246",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "BPO",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k247": {
+   "clave": "k247",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "BPO & contact center",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k248": {
+   "clave": "k248",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Call center",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k249": {
+   "clave": "k249",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Contact center",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k250": {
+   "clave": "k250",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Servicios funerarios",
+     "en": "Funeral services",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k251": {
+   "clave": "k251",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Servicios y TI",
+     "en": "Services and IT",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k252": {
+   "clave": "k252",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Desarrollo de servicios informáticos",
+     "en": "IT services development",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k253": {
+   "clave": "k253",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Consultoría de gestión",
+     "en": "Management consulting",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k254": {
+   "clave": "k254",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Telecomunicaciones inalámbricas",
+     "en": "Wireless telecommunications",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k255": {
+   "clave": "k255",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Cobranzas",
+     "en": "Collections",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k256": {
+   "clave": "k256",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Productos farmacéuticos",
+     "en": "Pharmaceuticals",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k257": {
+   "clave": "k257",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Transporte y movilidad",
+     "en": "Transport and mobility",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k258": {
+   "clave": "k258",
+   "tag": "span",
+   "sec": "servicios",
+   "campos": {
+    "texto": {
+     "es": "Industria manufacturera",
+     "en": "Manufacturing",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k75": {
+   "clave": "k75",
+   "tag": "h2",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "Empezar es así de simple",
+     "en": "Getting started is this simple",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k76": {
+   "clave": "k76",
+   "tag": "span",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "1",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k77": {
+   "clave": "k77",
+   "tag": "h3",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "Asesoría sin costo",
+     "en": "Free consultation",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k78": {
+   "clave": "k78",
+   "tag": "p",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "Escuchamos tu operación y te proponemos la solución.",
+     "en": "We learn about your operation and propose the right solution.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k79": {
+   "clave": "k79",
+   "tag": "span",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "2",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k80": {
+   "clave": "k80",
+   "tag": "h3",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "Demo sin costo",
+     "en": "Free demo",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k81": {
+   "clave": "k81",
+   "tag": "p",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "Pruebas el servicio antes de comprometerte.",
+     "en": "Try the service before you commit.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k82": {
+   "clave": "k82",
+   "tag": "span",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "3",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k83": {
+   "clave": "k83",
+   "tag": "h3",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "Activación",
+     "en": "Activation",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k84": {
+   "clave": "k84",
+   "tag": "p",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "Configuramos y probamos la calidad en minutos.",
+     "en": "We set it up and test call quality in minutes.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k85": {
+   "clave": "k85",
+   "tag": "span",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "4",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k86": {
+   "clave": "k86",
+   "tag": "h3",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "Acompañamiento 24/7",
+     "en": "24/7 support",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k87": {
+   "clave": "k87",
+   "tag": "p",
+   "sec": "pasos",
+   "campos": {
+    "texto": {
+     "es": "Soporte humano y pago por consumo.",
+     "en": "Human support and pay-as-you-go.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k88": {
+   "clave": "k88",
+   "tag": "span",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "Desliza para conocernos",
+     "en": "Scroll to get to know us",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k89": {
+   "clave": "k89",
+   "tag": "span",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "QUIÉNES SOMOS",
+     "en": "WHO WE ARE",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k90": {
+   "clave": "k90",
+   "tag": "h3",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "Nuestra Misión",
+     "en": "Our Mission",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k91": {
+   "clave": "k91",
+   "tag": "p",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "Ser el aliado tecnológico que garantiza que tu empresa nunca deje de comunicarse. Ofrecemos soluciones de telefonía IP y servicios en la nube con tecnología de vanguardia, pero lo que realmente nos diferencia es nuestro compromiso con la respuesta inmediata y el soporte experto. Porque sabemos que en los negocios, cada minuto sin comunicación es una oportunidad perdida.",
+     "en": "To be the technology partner that makes sure your business never stops communicating. We offer IP telephony and cloud services with cutting-edge technology, but what truly sets us apart is our commitment to immediate response and expert support. Because in business, every minute without communication is a lost opportunity.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k92": {
+   "clave": "k92",
+   "tag": "p",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "No somos un simple proveedor. Somos tu respaldo operativo.",
+     "en": "We're not just a provider. We're your operational backup.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k93": {
+   "clave": "k93",
+   "tag": "span",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "HACIA DÓNDE VAMOS",
+     "en": "WHERE WE'RE HEADED",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k94": {
+   "clave": "k94",
+   "tag": "h3",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "Nuestra Visión",
+     "en": "Our Vision",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k95": {
+   "clave": "k95",
+   "tag": "p",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "Ser el referente en telecomunicaciones y servicios en la nube. No solo adoptamos tecnologías emergentes; las integramos para optimizar las comunicaciones y la operación de nuestros clientes. Buscamos ser reconocidos por la calidad de nuestro servicio, nuestra eficiencia operativa y nuestra capacidad de generar alianzas estratégicas que agreguen valor real.",
+     "en": "To be the benchmark in telecommunications and cloud services. We don't just adopt emerging technologies; we integrate them to optimize our clients' communications and operations. We aim to be recognized for the quality of our service, our operational efficiency and our ability to build strategic alliances that add real value.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k96": {
+   "clave": "k96",
+   "tag": "p",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "Nuestro crecimiento está ligado al éxito de quienes confían en nosotros.",
+     "en": "Our growth is tied to the success of those who trust us.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k97": {
+   "clave": "k97",
+   "tag": "span",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "NUESTRO PROPÓSITO",
+     "en": "OUR PURPOSE",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k98": {
+   "clave": "k98",
+   "tag": "p",
+   "sec": "nosotros",
+   "campos": {
+    "texto": {
+     "es": "Un universo de comunicaciones para *conectar y transformar*",
+     "en": "A universe of communications to *connect and transform*",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k99": {
+   "clave": "k99",
+   "tag": "span",
+   "sec": "valor",
+   "campos": {
+    "texto": {
+     "es": "NUESTRA PROPUESTA DE VALOR",
+     "en": "OUR VALUE PROPOSITION",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k100": {
+   "clave": "k100",
+   "tag": "p",
+   "sec": "valor",
+   "campos": {
+    "texto": {
+     "es": "Conectamos **disponibilidad**, **continuidad** y **transparencia operativa** con experticia de sentido humano, garantizando **atención inmediata** cuando más lo necesitas.",
+     "en": "We connect **availability**, **continuity** and **operational transparency** with human-centered expertise, guaranteeing **immediate attention** when you need it most.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k101": {
+   "clave": "k101",
+   "tag": "span",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "LA TRIPULACIÓN DETRÁS DE TU RED",
+     "en": "THE CREW BEHIND YOUR NETWORK",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k102": {
+   "clave": "k102",
+   "tag": "h2",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Conoce a las personas que responden cuando llamas",
+     "en": "Meet the people who answer when you call",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k103": {
+   "clave": "k103",
+   "tag": "p",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "El mismo equipo que diseña tu solución es el que te atiende, con nombre propio y respuesta inmediata.",
+     "en": "The same team that designs your solution is the one that serves you, by name and right away.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k104": {
+   "clave": "k104",
+   "tag": "img",
+   "sec": "equipo",
+   "campos": {
+    "src": {
+     "es": "img/team-full.jpg"
+    },
+    "alt": {
+     "es": "Equipo de Kosmostic en su oficina de Manizales",
+     "en": "Kosmostic team at their Manizales office"
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k105": {
+   "clave": "k105",
+   "tag": "span",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Oficina Torres Panorama · Manizales",
+     "en": "Torres Panorama office · Manizales",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k106": {
+   "clave": "k106",
+   "tag": "span",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "+15 años · 1.256 clientes",
+     "en": "15+ years · 1,256 clients",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k107": {
+   "clave": "k107",
+   "tag": "img",
+   "sec": "equipo",
+   "campos": {
+    "src": {
+     "es": "img/face-oscar.jpg"
+    },
+    "alt": {
+     "es": "Oscar, CEO",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k108": {
+   "clave": "k108",
+   "tag": "b",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Oscar *CEO · Director Ejecutivo*",
+     "en": "Oscar *CEO · Chief Executive Officer*",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k109": {
+   "clave": "k109",
+   "tag": "span",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Lidera la visión y la estrategia de Kosmostic y acompaña personalmente las cuentas corporativas.",
+     "en": "Leads Kosmostic's vision and strategy and personally looks after corporate accounts.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k110": {
+   "clave": "k110",
+   "tag": "img",
+   "sec": "equipo",
+   "campos": {
+    "src": {
+     "es": "img/face-juliana.jpg"
+    },
+    "alt": {
+     "es": "Juliana, CFO",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k111": {
+   "clave": "k111",
+   "tag": "b",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Juliana *CFO · Directora Financiera*",
+     "en": "Juliana *CFO · Chief Financial Officer*",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k112": {
+   "clave": "k112",
+   "tag": "span",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Dirige la planificación financiera, la facturación y los pagos, claros y a tiempo.",
+     "en": "Runs financial planning, billing and payments: clear and on time.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k113": {
+   "clave": "k113",
+   "tag": "img",
+   "sec": "equipo",
+   "campos": {
+    "src": {
+     "es": "img/face-simon.jpg"
+    },
+    "alt": {
+     "es": "Simón, CTO",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k114": {
+   "clave": "k114",
+   "tag": "b",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Simón *CTO · Director de Tecnología*",
+     "en": "Simón *CTO · Chief Technology Officer*",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k115": {
+   "clave": "k115",
+   "tag": "span",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Impulsa la innovación en producto e ingeniería, y supervisa la infraestructura de voz y mensajería.",
+     "en": "Drives product and engineering innovation, and oversees the voice and messaging infrastructure.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k116": {
+   "clave": "k116",
+   "tag": "img",
+   "sec": "equipo",
+   "campos": {
+    "src": {
+     "es": "img/face-alejandro.jpg"
+    },
+    "alt": {
+     "es": "Alejandro Plata, CIO",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k117": {
+   "clave": "k117",
+   "tag": "b",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Alejandro Plata *CIO · Director de Información*",
+     "en": "Alejandro Plata *CIO · Chief Information Officer*",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k118": {
+   "clave": "k118",
+   "tag": "span",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Gestiona los sistemas de TI, la transformación digital y la seguridad de los datos.",
+     "en": "Manages IT systems, digital transformation and data security.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k119": {
+   "clave": "k119",
+   "tag": "img",
+   "sec": "equipo",
+   "campos": {
+    "src": {
+     "es": "img/face-pilar.jpg"
+    },
+    "alt": {
+     "es": "Pilar, Directora Retail",
+     "en": "Pilar, Retail Director"
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k120": {
+   "clave": "k120",
+   "tag": "b",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Pilar *Directora Retail*",
+     "en": "Pilar *Retail Director*",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k121": {
+   "clave": "k121",
+   "tag": "span",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Te asesora para elegir la solución que tu operación necesita.",
+     "en": "Helps you choose the solution your operation needs.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k122": {
+   "clave": "k122",
+   "tag": "img",
+   "sec": "equipo",
+   "campos": {
+    "src": {
+     "es": "img/face-salome.jpg"
+    },
+    "alt": {
+     "es": "Salomé, Administradora de infraestructura junior",
+     "en": "Salomé, Junior Infrastructure Administrator"
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k123": {
+   "clave": "k123",
+   "tag": "b",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Salomé *Administradora de infraestructura junior*",
+     "en": "Salomé *Junior Infrastructure Administrator*",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k124": {
+   "clave": "k124",
+   "tag": "span",
+   "sec": "equipo",
+   "campos": {
+    "texto": {
+     "es": "Configura, monitorea y da soporte a tu servicio.",
+     "en": "Configures, monitors and supports your service.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k125": {
+   "clave": "k125",
+   "tag": "span",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "LO QUE DICEN DE NOSOTROS",
+     "en": "WHAT PEOPLE SAY ABOUT US",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k126": {
+   "clave": "k126",
+   "tag": "h2",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "95% de nuestros clientes nos recomiendan",
+     "en": "95% of our clients recommend us",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k127": {
+   "clave": "k127",
+   "tag": "blockquote",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "“Gracias a su asesoría en CRM, aumentamos nuestras ventas un 30% en solo 6 meses. El equipo no solo configuró el sistema, sino que nos enseñó a aprovecharlo al máximo.”",
+     "en": "“Thanks to their CRM consulting, we increased our sales by 30% in just 6 months. The team didn't just set up the system, they taught us how to make the most of it.”",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Testimonio"
+  },
+  "k128": {
+   "clave": "k128",
+   "tag": "span",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "LA",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k129": {
+   "clave": "k129",
+   "tag": "span",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "**Laura Andrade**Directora Comercial · Ensalud Bienestar",
+     "en": "**Laura Andrade**Sales Director · Ensalud Bienestar",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k130": {
+   "clave": "k130",
+   "tag": "blockquote",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "“La implementación omnicanal transformó completamente nuestra atención al cliente. Nuestros tiempos de respuesta se redujeron a la mitad.”",
+     "en": "“The omnichannel rollout completely transformed our customer service. Our response times were cut in half.”",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Testimonio"
+  },
+  "k131": {
+   "clave": "k131",
+   "tag": "span",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "AA",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k132": {
+   "clave": "k132",
+   "tag": "span",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "**Alberto Arango**Gerente Comercial · Zentria",
+     "en": "**Alberto Arango**Sales Manager · Zentria",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k133": {
+   "clave": "k133",
+   "tag": "span",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "RESPALDO Y PRESENCIA",
+     "en": "BACKING AND PRESENCE",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k134": {
+   "clave": "k134",
+   "tag": "h2",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "Nos respaldan y nos ves en los grandes eventos del sector",
+     "en": "Backed by leading programs and present at the industry's major events",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k135": {
+   "clave": "k135",
+   "tag": "p",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "Programas y entidades que avalan nuestro crecimiento, y congresos internacionales de telecomunicaciones donde participamos.",
+     "en": "Programs and organizations that support our growth, and international telecom conferences where we take part.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k136": {
+   "clave": "k136",
+   "tag": "h3",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "Entidades y programas que nos respaldan",
+     "en": "Organizations and programs that back us",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k137": {
+   "clave": "k137",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/mzl.png"
+    },
+    "alt": {
+     "es": "Sello Hecho en Manizales del alma",
+     "en": "Hecho en Manizales del alma seal"
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k138": {
+   "clave": "k138",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/mega.png"
+    },
+    "alt": {
+     "es": "Generación MEGA, gestión con propósito",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k139": {
+   "clave": "k139",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/eap.png"
+    },
+    "alt": {
+     "es": "EAP, Empresas de Alto Potencial",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k140": {
+   "clave": "k140",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/procolombia.png"
+    },
+    "alt": {
+     "es": "ProColombia",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k141": {
+   "clave": "k141",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/softic.png"
+    },
+    "alt": {
+     "es": "Softic",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k142": {
+   "clave": "k142",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/camara-manizales.png"
+    },
+    "alt": {
+     "es": "Cámara de Comercio de Manizales por Caldas",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k143": {
+   "clave": "k143",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/mantix.png"
+    },
+    "alt": {
+     "es": "Mantix, expertos TIC de Manizales para el mundo",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k144": {
+   "clave": "k144",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/mentex.png"
+    },
+    "alt": {
+     "es": "MenteX",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k145": {
+   "clave": "k145",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/magi.png"
+    },
+    "alt": {
+     "es": "MAGI movement",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k146": {
+   "clave": "k146",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/ysac.png"
+    },
+    "alt": {
+     "es": "YSAC, Youth Startup Academy Colombia",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k147": {
+   "clave": "k147",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/que-nivel.png"
+    },
+    "alt": {
+     "es": "¡Qué Nivel!",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k148": {
+   "clave": "k148",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/cidt.png"
+    },
+    "alt": {
+     "es": "CIDT², Centro de Investigación, Innovación, Desarrollo y Transferencia de Tecnología",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k149": {
+   "clave": "k149",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/cluster-manizales.png"
+    },
+    "alt": {
+     "es": "Comunidad Clúster Manizales y Caldas",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k150": {
+   "clave": "k150",
+   "tag": "h3",
+   "sec": "opiniones",
+   "campos": {
+    "texto": {
+     "es": "Eventos internacionales donde participamos",
+     "en": "International events we take part in",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k151": {
+   "clave": "k151",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/andicom.png"
+    },
+    "alt": {
+     "es": "ANDICOM, Congreso Internacional de TIC",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k152": {
+   "clave": "k152",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/awc.png"
+    },
+    "alt": {
+     "es": "AWC, Americas Wholesale Congress",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k153": {
+   "clave": "k153",
+   "tag": "img",
+   "sec": "opiniones",
+   "campos": {
+    "src": {
+     "es": "img/logos/itw.png"
+    },
+    "alt": {
+     "es": "ITW, International Telecoms Week",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Logo"
+  },
+  "k154": {
+   "clave": "k154",
+   "tag": "h2",
+   "sec": "faq",
+   "campos": {
+    "texto": {
+     "es": "Preguntas frecuentes",
+     "en": "Frequently asked questions",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k155": {
+   "clave": "k155",
+   "tag": "span",
+   "sec": "clientes",
+   "campos": {
+    "texto": {
+     "es": "ZONA DE CLIENTES",
+     "en": "CLIENT AREA",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Antetítulo"
+  },
+  "k156": {
+   "clave": "k156",
+   "tag": "h2",
+   "sec": "clientes",
+   "campos": {
+    "texto": {
+     "es": "Accede a tus plataformas Kosmostic",
+     "en": "Access your Kosmostic platforms",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k157": {
+   "clave": "k157",
+   "tag": "p",
+   "sec": "clientes",
+   "campos": {
+    "texto": {
+     "es": "Si ya eres cliente, ingresa desde aquí a las herramientas de tu servicio.",
+     "en": "If you're already a client, sign in to your service tools here.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k158": {
+   "clave": "k158",
+   "tag": "a",
+   "sec": "clientes",
+   "campos": {
+    "href": {
+     "es": "https://portal.recargavoip.com.co/login"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k159": {
+   "clave": "k159",
+   "tag": "b",
+   "sec": "clientes",
+   "campos": {
+    "texto": {
+     "es": "Plataforma SMS",
+     "en": "SMS platform",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k160": {
+   "clave": "k160",
+   "tag": "small",
+   "sec": "clientes",
+   "campos": {
+    "texto": {
+     "es": "Ingresa a tu cuenta de mensajería SMS masiva",
+     "en": "Sign in to your bulk SMS account",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto pequeño"
+  },
+  "k161": {
+   "clave": "k161",
+   "tag": "a",
+   "sec": "clientes",
+   "campos": {
+    "href": {
+     "es": "https://kosmostic.bu.tic.net"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k162": {
+   "clave": "k162",
+   "tag": "b",
+   "sec": "clientes",
+   "campos": {
+    "texto": {
+     "es": "Acceso CRM clientes",
+     "en": "Client CRM access",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k163": {
+   "clave": "k163",
+   "tag": "small",
+   "sec": "clientes",
+   "campos": {
+    "texto": {
+     "es": "Gestiona tus clientes en el CRM de Kosmostic",
+     "en": "Manage your customers in the Kosmostic CRM",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto pequeño"
+  },
+  "k164": {
+   "clave": "k164",
+   "tag": "div",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Medios de pago",
+     "en": "Payment methods",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k165": {
+   "clave": "k165",
+   "tag": "h2",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Paga tus servicios de forma fácil y segura",
+     "en": "Pay for your services easily and securely",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k166": {
+   "clave": "k166",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Paga en línea desde Colombia o desde el exterior, o haz una transferencia a nuestras cuentas a nombre de Kosmos TIC S.A.S.",
+     "en": "Pay online from Colombia or abroad, or make a transfer to our accounts in the name of Kosmos TIC S.A.S.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k167": {
+   "clave": "k167",
+   "tag": "h3",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Pago en línea · Colombia",
+     "en": "Online payment · Colombia",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k168": {
+   "clave": "k168",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Pasarela segura Wompi",
+     "en": "Secure Wompi gateway",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k169": {
+   "clave": "k169",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Tarjeta crédito / débito",
+     "en": "Credit / debit card",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k170": {
+   "clave": "k170",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "PSE",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k171": {
+   "clave": "k171",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Nequi",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k172": {
+   "clave": "k172",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Bancolombia",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k173": {
+   "clave": "k173",
+   "tag": "a",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Pagar con Wompi →",
+     "en": "Pay with Wompi →",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://checkout.wompi.co/l/lg6jd7"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k174": {
+   "clave": "k174",
+   "tag": "h3",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Pago internacional",
+     "en": "International payment",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k175": {
+   "clave": "k175",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Tarjeta desde cualquier país · Stripe",
+     "en": "Card from any country · Stripe",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k176": {
+   "clave": "k176",
+   "tag": "img",
+   "sec": "pagos",
+   "campos": {
+    "src": {
+     "es": "img/stripe-qr.png"
+    },
+    "alt": {
+     "es": "Código QR para pagar con Stripe",
+     "en": "QR code to pay with Stripe"
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k177": {
+   "clave": "k177",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Escanea el código o haz clic para pagar con Visa, Mastercard, American Express, Apple Pay o Google Pay.",
+     "en": "Scan the code or click to pay with Visa, Mastercard, American Express, Apple Pay or Google Pay.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k178": {
+   "clave": "k178",
+   "tag": "a",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Pagar con Stripe →",
+     "en": "Pay with Stripe →",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "https://buy.stripe.com/14A9AU9Xc2Nj2yO0m467S00"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k179": {
+   "clave": "k179",
+   "tag": "img",
+   "sec": "pagos",
+   "campos": {
+    "src": {
+     "es": "img/qr-llave-bancolombia.png"
+    },
+    "alt": {
+     "es": "Código QR Bre-B de Bancolombia para pagar a la llave @llavekosmostic de Kosmos TIC S.A.S.",
+     "en": "Bancolombia Bre-B QR code to pay the @llavekosmostic key of Kosmos TIC S.A.S."
+    }
+   },
+   "ancho": "574",
+   "alto": "1023",
+   "etiqueta": "Foto"
+  },
+  "k180": {
+   "clave": "k180",
+   "tag": "h3",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Pago con llave Bre-B",
+     "en": "Pay with a Bre-B key",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k181": {
+   "clave": "k181",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Al instante desde la app de tu banco · Bancolombia",
+     "en": "Instant from your bank app · Bancolombia",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k182": {
+   "clave": "k182",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Escanea el código QR desde la app de tu banco o paga directamente a nuestra llave. El pago llega al instante a Kosmos TIC S.A.S.",
+     "en": "Scan the QR code from your bank app or pay directly to our key. The payment reaches Kosmos TIC S.A.S. instantly.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k183": {
+   "clave": "k183",
+   "tag": "dt",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Llave",
+     "en": "Key",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k184": {
+   "clave": "k184",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "@llavekosmostic",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k185": {
+   "clave": "k185",
+   "tag": "a",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Descargar el código QR ↓",
+     "en": "Download the QR code ↓",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "img/qr-llave-bancolombia.png"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k186": {
+   "clave": "k186",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Cómo pagar en 3 pasos",
+     "en": "How to pay in 3 steps",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k187": {
+   "clave": "k187",
+   "tag": "b",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Abre la app de tu banco",
+     "en": "Open your bank app",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k188": {
+   "clave": "k188",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Cualquier banco o billetera que tenga Bre-B.",
+     "en": "Any bank or wallet with Bre-B.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k189": {
+   "clave": "k189",
+   "tag": "b",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Escanea el QR o escribe la llave",
+     "en": "Scan the QR or enter the key",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k190": {
+   "clave": "k190",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Elige pagar con llave Bre-B y usa **@llavekosmostic**.",
+     "en": "Choose to pay with a Bre-B key and use **@llavekosmostic**.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k191": {
+   "clave": "k191",
+   "tag": "b",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Envíanos el comprobante",
+     "en": "Send us the receipt",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k192": {
+   "clave": "k192",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "A comercial@kosmostic.com o por WhatsApp para confirmar tu servicio.",
+     "en": "To comercial@kosmostic.com or by WhatsApp to confirm your service.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k193": {
+   "clave": "k193",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Al instante",
+     "en": "Instant",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k194": {
+   "clave": "k194",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Desde cualquier banco con Bre-B",
+     "en": "From any bank with Bre-B",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k195": {
+   "clave": "k195",
+   "tag": "h3",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Transferencia en Colombia",
+     "en": "Bank transfer in Colombia",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k196": {
+   "clave": "k196",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Titular: Kosmos TIC S.A.S. · NIT 901.781.888-1",
+     "en": "Account holder: Kosmos TIC S.A.S. · Tax ID (NIT) 901.781.888-1",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k197": {
+   "clave": "k197",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Bancolombia · Cuenta corriente",
+     "en": "Bancolombia · Checking account",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k198": {
+   "clave": "k198",
+   "tag": "dt",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Número",
+     "en": "Number",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k199": {
+   "clave": "k199",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "07000005107",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k200": {
+   "clave": "k200",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Davivienda · Cuenta de ahorros",
+     "en": "Davivienda · Savings account",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k201": {
+   "clave": "k201",
+   "tag": "dt",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Número",
+     "en": "Number",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k202": {
+   "clave": "k202",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "108900728974",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k203": {
+   "clave": "k203",
+   "tag": "dt",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "NIT",
+     "en": "Tax ID (NIT)",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k204": {
+   "clave": "k204",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "901781888-1",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k205": {
+   "clave": "k205",
+   "tag": "h3",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Transferencia internacional",
+     "en": "International transfer",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Subtítulo"
+  },
+  "k206": {
+   "clave": "k206",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Beneficiario: KOSMOSTIC SAS",
+     "en": "Beneficiary: KOSMOSTIC SAS",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k207": {
+   "clave": "k207",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Estados Unidos · ACH / Wire",
+     "en": "United States · ACH / Wire",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k208": {
+   "clave": "k208",
+   "tag": "dt",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Banco",
+     "en": "Bank",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k209": {
+   "clave": "k209",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Lead Bank",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k210": {
+   "clave": "k210",
+   "tag": "dt",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Cuenta",
+     "en": "Account",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k211": {
+   "clave": "k211",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "210900534605",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k212": {
+   "clave": "k212",
+   "tag": "dt",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "ABA / Routing",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k213": {
+   "clave": "k213",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "101019644",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k214": {
+   "clave": "k214",
+   "tag": "p",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Europa · SEPA",
+     "en": "Europe · SEPA",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k215": {
+   "clave": "k215",
+   "tag": "dt",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Banco",
+     "en": "Bank",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k216": {
+   "clave": "k216",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "Banking Circle S.A.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k217": {
+   "clave": "k217",
+   "tag": "dt",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "IBAN",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Dato"
+  },
+  "k218": {
+   "clave": "k218",
+   "tag": "span",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "LU64 4080 0000 4176 6788",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k219": {
+   "clave": "k219",
+   "tag": "a",
+   "sec": "pagos",
+   "campos": {
+    "texto": {
+     "es": "comercial@kosmostic.com",
+     "en": "",
+     "negrita": "b"
+    },
+    "href": {
+     "es": "mailto:comercial@kosmostic.com"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k220": {
+   "clave": "k220",
+   "tag": "h2",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "Agenda tu asesoría sin ningún costo",
+     "en": "Book your consultation at no cost",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Título"
+  },
+  "k221": {
+   "clave": "k221",
+   "tag": "p",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "Cuéntanos de tu operación y te proponemos la solución ideal.",
+     "en": "Tell us about your operation and we'll propose the ideal solution.",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k222": {
+   "clave": "k222",
+   "tag": "a",
+   "sec": "contacto",
+   "campos": {
+    "href": {
+     "es": "https://wa.me/573218517170?text=Hola%20Kosmostic%2C%20quiero%20una%20asesor%C3%ADa"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k223": {
+   "clave": "k223",
+   "tag": "small",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "VENTAS Y ASESORÍAS",
+     "en": "SALES AND CONSULTING",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto pequeño"
+  },
+  "k224": {
+   "clave": "k224",
+   "tag": "b",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "WhatsApp comercial · +57 321 851 7170",
+     "en": "Sales WhatsApp · +57 321 851 7170",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k225": {
+   "clave": "k225",
+   "tag": "p",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "comercial@kosmostic.com · Carrera 23 # 62-16, Torres Panorama, Of. 216, Manizales",
+     "en": "comercial@kosmostic.com · Carrera 23 # 62-16, Torres Panorama, Office 216, Manizales, Colombia",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Párrafo"
+  },
+  "k226": {
+   "clave": "k226",
+   "tag": "a",
+   "sec": "contacto",
+   "campos": {
+    "href": {
+     "es": "https://www.google.com/maps/dir/?api=1&destination=Edificio+Torres+Panorama,+Cra.+23+%2362-16,+Manizales,+Caldas,+Colombia"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k227": {
+   "clave": "k227",
+   "tag": "span",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "Cómo llegar",
+     "en": "Get directions",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k228": {
+   "clave": "k228",
+   "tag": "span",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "Síguenos",
+     "en": "Follow us",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k229": {
+   "clave": "k229",
+   "tag": "a",
+   "sec": "contacto",
+   "campos": {
+    "href": {
+     "es": "https://www.instagram.com/kosmosticsas"
+    },
+    "aria": {
+     "es": "Kosmostic en Instagram",
+     "en": "Kosmostic on Instagram"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k230": {
+   "clave": "k230",
+   "tag": "a",
+   "sec": "contacto",
+   "campos": {
+    "href": {
+     "es": "https://www.facebook.com/share/1DwQAxu5EP/"
+    },
+    "aria": {
+     "es": "Kosmostic en Facebook",
+     "en": "Kosmostic on Facebook"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k231": {
+   "clave": "k231",
+   "tag": "a",
+   "sec": "contacto",
+   "campos": {
+    "href": {
+     "es": "https://www.tiktok.com/@kosmosticsas"
+    },
+    "aria": {
+     "es": "Kosmostic en TikTok",
+     "en": "Kosmostic on TikTok"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k232": {
+   "clave": "k232",
+   "tag": "a",
+   "sec": "contacto",
+   "campos": {
+    "href": {
+     "es": "https://www.youtube.com/@KosmostTic"
+    },
+    "aria": {
+     "es": "Kosmostic en YouTube",
+     "en": "Kosmostic on YouTube"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k233": {
+   "clave": "k233",
+   "tag": "label",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "Nombre",
+     "en": "Name",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k234": {
+   "clave": "k234",
+   "tag": "label",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "Empresa",
+     "en": "Company",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k235": {
+   "clave": "k235",
+   "tag": "label",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "Email",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k236": {
+   "clave": "k236",
+   "tag": "label",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "Celular",
+     "en": "Mobile",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k237": {
+   "clave": "k237",
+   "tag": "label",
+   "sec": "contacto",
+   "campos": {
+    "texto": {
+     "es": "¿Qué necesitas?",
+     "en": "What do you need?",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k238": {
+   "clave": "k238",
+   "tag": "img",
+   "sec": "pie",
+   "campos": {
+    "src": {
+     "es": "img/blanco_lado.png"
+    },
+    "alt": {
+     "es": "Kosmostic",
+     "en": ""
+    }
+   },
+   "ancho": null,
+   "alto": null,
+   "etiqueta": "Foto"
+  },
+  "k239": {
+   "clave": "k239",
+   "tag": "span",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "+57 333 602 5041 · Internacional +57 321 223 9293 · +1 305 330 4086 · Hecho en Manizales",
+     "en": "+57 333 602 5041 · International +57 321 223 9293 · +1 305 330 4086 · Made in Manizales",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k240": {
+   "clave": "k240",
+   "tag": "a",
+   "sec": "pie",
+   "campos": {
+    "href": {
+     "es": "https://www.instagram.com/kosmosticsas"
+    },
+    "aria": {
+     "es": "Kosmostic en Instagram",
+     "en": "Kosmostic on Instagram"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k241": {
+   "clave": "k241",
+   "tag": "a",
+   "sec": "pie",
+   "campos": {
+    "href": {
+     "es": "https://www.facebook.com/share/1DwQAxu5EP/"
+    },
+    "aria": {
+     "es": "Kosmostic en Facebook",
+     "en": "Kosmostic on Facebook"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k242": {
+   "clave": "k242",
+   "tag": "a",
+   "sec": "pie",
+   "campos": {
+    "href": {
+     "es": "https://www.tiktok.com/@kosmosticsas"
+    },
+    "aria": {
+     "es": "Kosmostic en TikTok",
+     "en": "Kosmostic on TikTok"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k243": {
+   "clave": "k243",
+   "tag": "a",
+   "sec": "pie",
+   "campos": {
+    "href": {
+     "es": "https://www.youtube.com/@KosmostTic"
+    },
+    "aria": {
+     "es": "Kosmostic en YouTube",
+     "en": "Kosmostic on YouTube"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  },
+  "k244": {
+   "clave": "k244",
+   "tag": "span",
+   "sec": "pie",
+   "campos": {
+    "texto": {
+     "es": "© 2026 Kosmos TIC S.A.S.",
+     "en": "",
+     "negrita": "b"
+    }
+   },
+   "etiqueta": "Texto"
+  },
+  "k245": {
+   "clave": "k245",
+   "tag": "a",
+   "sec": "otros",
+   "campos": {
+    "href": {
+     "es": "https://wa.me/573218517170?text=Hola%20Kosmostic%2C%20quiero%20una%20asesor%C3%ADa"
+    },
+    "aria": {
+     "es": "Escríbenos por WhatsApp",
+     "en": "Message us on WhatsApp"
+    }
+   },
+   "etiqueta": "Botón o enlace"
+  }
+ }
+}

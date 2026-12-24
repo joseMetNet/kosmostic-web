@@ -1,0 +1,6 @@
+# Aquí solo hay imágenes: nunca se ejecuta código
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|sh|html?)$">
+  Require all denied
+</FilesMatch>
+RemoveHandler .php .phtml .php5 .php7 .php8

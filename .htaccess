@@ -1,0 +1,37 @@
+# Kosmostic · hosting GoDaddy (Apache)
+Options -Indexes
+DirectoryIndex index.php index.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Siempre por HTTPS y sin www
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  # La plantilla y los archivos internos no se abren directo
+  RewriteRule ^index\.html$ / [L,R=301]
+  RewriteRule ^(privado|herramientas|\.git)(/|$) - [F,L]
+  RewriteRule ^(vercel\.json|\.vercelignore|README\.md|GUIA-INSTALACION\.md)$ - [F,L]
+  # Blog y mapa del sitio
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^blog/?$ blog/index.php [L]
+  RewriteRule ^blog/([a-z0-9-]+)/?$ blog/index.php?slug=$1 [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  <FilesMatch "\.(webp|jpe?g|png|svg|ico|mp4|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json application/xml
+</IfModule>
+
+AddType video/mp4 .mp4
+AddType image/webp .webp

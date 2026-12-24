@@ -1,0 +1,10 @@
+# En Vercel solo va la página estática; el panel, el blog y el PHP son para el hosting de GoDaddy
+admin
+blog
+privado
+herramientas
+subidas
+*.php
+.htaccess
+.user.ini
+GUIA-INSTALACION.md

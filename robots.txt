@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /privado/
+
+Sitemap: https://kosmostic.com/sitemap.xml

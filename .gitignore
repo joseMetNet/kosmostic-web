@@ -1,0 +1,4 @@
+subidas/*
+!subidas/.htaccess
+kos-config.php
+*.json.key

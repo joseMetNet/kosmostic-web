@@ -1,0 +1,37 @@
+/* Panel Kosmostic: modo edición sobre la página */
+.kos-editando body{padding-top:44px}
+.kos-editando #hdr{top:44px}
+.kos-ed{cursor:pointer;outline:1px dashed rgba(0,205,236,.0);outline-offset:3px;transition:outline-color .15s,background-color .15s}
+.kos-editando .kos-ed:hover{outline:2px dashed #00cdec;background-color:rgba(0,205,236,.08)}
+.kos-editando img.kos-ed:hover{outline:3px dashed #00cdec;filter:brightness(1.08)}
+.kos-editando .kos-cambiado{outline:1px dotted rgba(255,196,0,.7)}
+.kos-sel{outline:3px solid #00cdec!important;background-color:rgba(0,205,236,.12)!important}
+.kos-flash{animation:kosflash 2.2s ease}
+@keyframes kosflash{0%,60%{outline:3px solid #2ee59d;outline-offset:4px;background-color:rgba(46,229,157,.18)}100%{outline-color:transparent}}
+.kos-barra{position:fixed;inset:0 0 auto 0;height:44px;z-index:2147483000;display:flex;align-items:center;gap:16px;padding:0 16px;background:#00cdec;color:#03121c;font:600 14px/1 Inter,system-ui,sans-serif}
+.kos-barra span{font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kos-barra a{color:#03121c;background:rgba(255,255,255,.55);padding:7px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.kos-panel{position:fixed;top:56px;right:12px;bottom:12px;width:min(400px,calc(100vw - 24px));z-index:2147483001;background:#fff;color:#0e1630;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:auto;font:15px/1.45 Inter,system-ui,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}
+.kos-panel[hidden]{display:none}
+.kos-p-cab{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #e6e9f2}
+.kos-p-cab small{display:block;color:#00a5d2;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.kos-p-cab b{font-size:17px}
+.kos-x{border:0;background:#f1f3f8;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:1;cursor:pointer;color:#0e1630}
+.kos-form{display:flex;flex-direction:column;gap:12px;padding:16px 18px 20px}
+.kos-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#0e1630}
+.kos-form label small{font-weight:400;color:#4a5578}
+.kos-form input[type=text],.kos-form textarea{width:100%;border:1px solid #cfd6e6;border-radius:10px;padding:10px 12px;font:15px/1.45 Inter,system-ui,sans-serif;color:#0e1630;background:#fff;resize:vertical}
+.kos-form input:focus,.kos-form textarea:focus{outline:2px solid #00cdec;border-color:#00cdec}
+.kos-form .kos-en{color:#4a5578}
+.kos-form .kos-en textarea,.kos-form .kos-en input{background:#f7f9fc}
+.kos-ayuda{margin:-6px 0 0;font-size:12.5px;color:#4a5578}
+.kos-foto{background:#0b1e30;border-radius:12px;padding:10px;display:grid;place-items:center}
+.kos-foto img{max-height:200px;width:auto;max-width:100%;border-radius:8px}
+.kos-bot{display:flex;gap:8px}
+.kos-guardar{flex:1;border:0;border-radius:10px;background:#00cdec;color:#03121c;font:700 15px/1 Inter,system-ui,sans-serif;padding:13px 14px;cursor:pointer}
+.kos-cancelar{border:1px solid #cfd6e6;border-radius:10px;background:#fff;color:#0e1630;font:600 15px/1 Inter,system-ui,sans-serif;padding:13px 14px;cursor:pointer}
+.kos-orig{border:0;background:none;color:#4a5578;text-decoration:underline;font:13px Inter,system-ui,sans-serif;cursor:pointer;align-self:flex-start;padding:0}
+.kos-panel button:disabled{opacity:.55;cursor:wait}
+.kos-msg{margin:0;font-size:14px;min-height:1em}
+.kos-msg.mal{color:#b3261e}.kos-msg.bien{color:#1b7f4c}
+@media(max-width:640px){.kos-barra span{display:none}.kos-panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:72vh}}
