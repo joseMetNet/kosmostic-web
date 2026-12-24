@@ -439,8 +439,6 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 .ct-map{position:relative;margin-top:18px;border-radius:16px;overflow:hidden;border:1px solid #d9e2ef;background:#eef3f9;aspect-ratio:16/10}.ct-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ct-dir{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#0b1b3a;color:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}.ct-dir:hover{background:#15265a}
 .intro p.intro-sl{font-family:'Space Grotesk';font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(22px,3.4vw,40px);line-height:1.15;color:#fff;margin:0;text-shadow:0 2px 18px rgba(0,205,236,.35)}.intro-sl i{font-style:normal;color:#00cdec;margin:0 .35em}
 @media(max-width:600px){.intro-sl i{display:block;height:0;overflow:hidden;margin:0}.intro{gap:12px}}
-.mvx-snd{position:absolute;left:24px;bottom:28px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(3,10,22,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#e9feff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s}.mvx-snd:hover{background:rgba(3,10,22,.8);border-color:#00cdec}.mvx-snd .off{display:none}.mvx-snd[aria-pressed=false] .on{display:none}.mvx-snd[aria-pressed=false] .off{display:block}.mvx-snd.wait{border-color:#00cdec;animation:sndp 2s ease-in-out infinite}@keyframes sndp{50%{box-shadow:0 0 0 6px rgba(0,205,236,.18)}}
-@media(max-width:600px){.mvx-snd{left:14px;bottom:18px;padding:8px 12px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -544,7 +542,6 @@ button.ct-send{border:0;cursor:pointer;font-family:inherit}
 <div class="mvx-stage">
 <canvas class="mvx-cv" id="mvxcv" aria-hidden="true"></canvas>
 <div class="mvx-shade" id="mvxshade"></div>
-<button type="button" class="mvx-snd" id="mvxsnd" aria-pressed="true"><svg class="on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><span>Sonido activado</span></button>
 <p class="mvx-hint" id="mvxhint"><span>Desliza para conocernos</span><i aria-hidden="true"></i></p>
 <article class="mvx-card" data-a=".15,.35"><span class="mvi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="kick">QUIÉNES SOMOS</span><h3>Nuestra Misión</h3><p>Ser el aliado tecnológico que garantiza que tu empresa nunca deje de comunicarse. Ofrecemos soluciones de telefonía IP y servicios en la nube con tecnología de vanguardia, pero lo que realmente nos diferencia es nuestro compromiso con la respuesta inmediata y el soporte experto. Porque sabemos que en los negocios, cada minuto sin comunicación es una oportunidad perdida.</p><p class="hl">No somos un simple proveedor. Somos tu respaldo operativo.</p></article>
 <article class="mvx-card" data-a=".37,.55"><span class="mvi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="kick">HACIA DÓNDE VAMOS</span><h3>Nuestra Visión</h3><p>Ser el referente en telecomunicaciones y servicios en la nube. No solo adoptamos tecnologías emergentes; las integramos para optimizar las comunicaciones y la operación de nuestros clientes. Buscamos ser reconocidos por la calidad de nuestro servicio, nuestra eficiencia operativa y nuestra capacidad de generar alianzas estratégicas que agreguen valor real.</p><p class="hl">Nuestro crecimiento está ligado al éxito de quienes confían en nosotros.</p></article>
@@ -935,37 +932,6 @@ const shut=()=>{v.pause();dlg.close()};
 document.getElementById('vclose').addEventListener('click',shut);
 dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
 dlg.addEventListener('close',()=>v.pause());}
-</script>
-<script>
-/* Sonido de nave en Misión/Visión/Propósito: se sintetiza en el navegador y sigue la velocidad del scroll. */
-{const sec=document.getElementById('nosotros'),btn=document.getElementById('mvxsnd'),lab=btn.querySelector('span'),AC=window.AudioContext||window.webkitAudioContext;
-if(!AC){btn.remove()}else{
-let on=true;try{on=localStorage.getItem('kos-snd')!=='off'}catch(e){}
-let ac=null,master,eng,engF,o1,o2,sub,nz,nzF,ready=false,lastP=null,lastT=0,lvl=0,raf=0;
-const tr=x=>(window.__tr||(y=>y))(x);
-const paint=()=>{btn.setAttribute('aria-pressed',on);btn.classList.toggle('wait',on&&!ready);lab.textContent=tr(!on?'Sonido desactivado':(ready?'Sonido activado':'Toca para activar el sonido'))};
-function build(){ac=new AC();const comp=ac.createDynamicsCompressor();master=ac.createGain();master.gain.value=0;master.connect(comp);comp.connect(ac.destination);
- engF=ac.createBiquadFilter();engF.type='lowpass';engF.frequency.value=220;engF.Q.value=6;eng=ac.createGain();eng.gain.value=.5;engF.connect(eng);eng.connect(master);
- o1=ac.createOscillator();o1.type='sawtooth';o1.frequency.value=48;o2=ac.createOscillator();o2.type='sawtooth';o2.frequency.value=48.7;o1.connect(engF);o2.connect(engF);
- sub=ac.createOscillator();sub.type='sine';sub.frequency.value=36;const sg=ac.createGain();sg.gain.value=.55;sub.connect(sg);sg.connect(master);
- const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let b=0;for(let i=0;i<len;i++){b=(b+.02*(Math.random()*2-1))/1.02;d[i]=b*3.5}
- nz=ac.createBufferSource();nz.buffer=buf;nz.loop=true;nzF=ac.createBiquadFilter();nzF.type='bandpass';nzF.frequency.value=400;nzF.Q.value=.8;const ng=ac.createGain();ng.gain.value=.9;nz.connect(nzF);nzF.connect(ng);ng.connect(master);
- [o1,o2,sub,nz].forEach(x=>x.start())}
-function unlock(){if(!on)return;try{if(!ac)build();const go=()=>{ready=ac.state==='running';paint()};ac.state==='suspended'?ac.resume().then(go,go):go()}catch(e){}}
-['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
-let wasReady=false;btn.addEventListener('pointerdown',()=>{wasReady=ready});
-btn.addEventListener('click',e=>{e.stopPropagation();if(on&&!wasReady&&!ready){unlock();return}if(on&&!wasReady){paint();return}on=!on;try{localStorage.setItem('kos-snd',on?'on':'off')}catch(_){}if(on)unlock();else if(master&&ac)master.gain.setTargetAtTime(0,ac.currentTime,.05);paint()});
-function prog(){const r=sec.getBoundingClientRect(),span=r.height-innerHeight;return{p:Math.min(1,Math.max(0,-r.top/Math.max(1,span))),vis:r.bottom>0&&r.top<innerHeight}}
-function loop(){raf=0;if(!ac||!ready||!on)return;const now=performance.now(),{p,vis}=prog();
- let v=0;if(lastP!==null&&now>lastT)v=Math.abs(p-lastP)/((now-lastT)/1000);lastP=p;lastT=now;
- const target=vis&&p>0&&p<1?Math.min(1,v*9):0;lvl+=(target-lvl)*(target>lvl?.25:.06);
- const t=ac.currentTime;master.gain.setTargetAtTime(lvl*.32,t,.08);engF.frequency.setTargetAtTime(180+lvl*900,t,.1);
- o1.frequency.setTargetAtTime(46+lvl*34,t,.15);o2.frequency.setTargetAtTime(46.7+lvl*35,t,.15);sub.frequency.setTargetAtTime(34+lvl*14,t,.2);nzF.frequency.setTargetAtTime(300+lvl*1800,t,.1);
- if(lvl>.002||target>0)raf=requestAnimationFrame(loop);else master.gain.setTargetAtTime(0,t,.1)}
-addEventListener('scroll',()=>{if(!raf&&ac&&ready&&on){lastT=performance.now();lastP=prog().p;raf=requestAnimationFrame(loop)}},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(ac){document.hidden?ac.suspend():(on&&ac.resume())}});
-new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-paint()}}
 </script>
 <script src="i18n.js"></script>
 </body>
