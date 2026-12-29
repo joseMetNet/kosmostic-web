@@ -522,8 +522,8 @@
    "sec": "inicio",
    "campos": {
     "texto": {
-     "es": "+15 AÑOS · HECHO EN MANIZALES · 6 PAÍSES",
-     "en": "15+ YEARS · MADE IN MANIZALES · 6 COUNTRIES",
+     "es": "+15 AÑOS · HECHO EN MANIZALES · 7 PAÍSES",
+     "en": "15+ YEARS · MADE IN MANIZALES · 7 COUNTRIES",
      "negrita": "b"
     }
    },
@@ -665,7 +665,7 @@
    "sec": "inicio",
    "campos": {
     "texto": {
-     "es": "6",
+     "es": "7",
      "en": "",
      "negrita": "b"
     }
@@ -832,8 +832,8 @@
    "sec": "inicio",
    "campos": {
     "texto": {
-     "es": "**Desde Manizales hacia el mundo**Clientes en Colombia, Estados Unidos, España, México, Chile y Perú.",
-     "en": "**From Manizales to the world**Clients in Colombia, the United States, Spain, Mexico, Chile and Peru.",
+     "es": "**Desde Manizales hacia el mundo**Clientes en Colombia, Estados Unidos, España, México, Chile, Perú y República Checa.",
+     "en": "**From Manizales to the world**Clients in Colombia, the United States, Spain, Mexico, Chile, Peru and the Czech Republic.",
      "negrita": "b"
     }
    },
@@ -871,8 +871,8 @@
    "sec": "video",
    "campos": {
     "texto": {
-     "es": "Más de 15 años conectando empresas en 6 países. Conoce en menos de dos minutos cómo trabajamos.",
-     "en": "Over 15 years connecting businesses in 6 countries. See how we work in under two minutes.",
+     "es": "Más de 15 años conectando empresas en 7 países. Conoce en menos de dos minutos cómo trabajamos.",
+     "en": "Over 15 years connecting businesses in 7 countries. See how we work in under two minutes.",
      "negrita": "b"
     }
    },
