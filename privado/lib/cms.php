@@ -224,7 +224,8 @@ function json_en_script(mixed $v): string {
 
 /* ---------- la página con los cambios ---------- */
 function pagina_render(bool $editar = false): string {
-    $clave = 'pagina_inicio';
+    // la clave cambia si se sube un index.html o i18n.js nuevo, así no queda la versión vieja en caché
+    $clave = 'pagina_inicio_' . @filemtime(kos_raiz() . '/index.html') . '_' . @filemtime(kos_raiz() . '/i18n.js');
     if (!$editar && ($c = cache_get($clave))) return $c;
     $h = (string)file_get_contents(kos_raiz() . '/index.html');
     $man = cms_manifiesto()['campos'];
