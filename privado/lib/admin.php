@@ -82,7 +82,8 @@ function requiere_super(): array {
 /* ---------- diseño ---------- */
 function menu_panel(array $u): array {
     $borr = (int)db()->query("SELECT COUNT(*) FROM articulos WHERE estado = 'borrador'")->fetchColumn();
-    $m = ['General' => ['index.php' => ['Inicio', '⌂']]];
+    $sinLeer = 0; try { $sinLeer = (int)db()->query('SELECT COUNT(*) FROM opiniones WHERE leido = 0 AND archivado = 0')->fetchColumn(); } catch (Throwable $ex) {}
+    $m = ['General' => ['index.php' => ['Inicio', '⌂'], 'opiniones.php' => ['Opiniones de clientes' . ($sinLeer ? ' <i class="badge">' . $sinLeer . '</i>' : ''), '★']]];
     $m['Contenido de la página'] = [
         'visual.php' => ['Editar sobre la página', '✎'],
         'contenido.php' => ['Textos, fotos y enlaces', '▤'],

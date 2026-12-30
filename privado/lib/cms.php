@@ -273,7 +273,7 @@ function pagina_render(bool $editar = false): string {
     // traducciones de lo editado y medición de Google Analytics
     $inyectar = $extra ? '<script>window.__I18N_EXTRA=' . json_en_script($extra) . ';</script>' . "\n" : '';
     $h = str_replace('<script src="i18n.js">', $inyectar . '<script src="i18n.js">', $h);
-    $h = str_replace('</head>', ga_etiqueta() . '</head>', $h);
+    $h = str_replace('</head>', ga_etiqueta() . '<meta name="kos-api" content="/api/opinion.php">' . "\n" . '</head>', $h);
     if (!$editar) cache_set($clave, $h, 86400);
     return $h;
 }

@@ -24,4 +24,18 @@ return [
         'credenciales' => '/home/SU_USUARIO/ga4-kosmostic.json',   // llave JSON de la cuenta de servicio
         'search_console' => '',       // 'sc-domain:kosmostic.com' o 'https://kosmostic.com/'
     ],
+
+    // Aviso por correo cuando alguien deja una opinión en «Recomendaciones y opiniones».
+    // Sin 'host' se envía con mail() del hosting (puede caer en spam). Recomendado: un buzón de Google Workspace
+    // con contraseña de aplicación (myaccount.google.com/apppasswords): host smtp.gmail.com, puerto 465, ssl.
+    'correo' => [
+        'para' => ['comercial@kosmostic.com'],   // a quién le llega el aviso (puede poner varios)
+        'de' => '',                              // remitente; vacío = el mismo 'usuario'
+        'nombre' => 'Página web Kosmostic',
+        'host' => '',                            // ej. 'smtp.gmail.com'
+        'puerto' => 465,
+        'seguridad' => 'ssl',                    // 'ssl' (465) o 'tls' (587)
+        'usuario' => '',                         // ej. 'comercial@kosmostic.com'
+        'clave' => '',                           // contraseña de aplicación de 16 letras
+    ],
 ];

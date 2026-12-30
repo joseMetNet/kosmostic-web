@@ -108,6 +108,22 @@ function kos_migrar(PDO $pdo): void {
         creado DATETIME NOT NULL,
         INDEX (tipo, clave, creado)
     )$o");
+    // Opiniones y recomendaciones que dejan los visitantes en la página
+    $pdo->exec("CREATE TABLE IF NOT EXISTS opiniones (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        creado DATETIME NOT NULL,
+        tipo VARCHAR(40) NOT NULL,
+        mensaje TEXT NOT NULL,
+        estrellas TINYINT NULL,
+        nps TINYINT NULL,
+        correo VARCHAR(160) NULL,
+        idioma CHAR(2) NOT NULL DEFAULT 'es',
+        leido TINYINT(1) NOT NULL DEFAULT 0,
+        archivado TINYINT(1) NOT NULL DEFAULT 0,
+        nota VARCHAR(500) NULL,
+        aviso VARCHAR(20) NULL,
+        INDEX (creado), INDEX (leido, archivado)
+    )$o");
     $pdo->exec("CREATE TABLE IF NOT EXISTS cache (
         clave VARCHAR(120) PRIMARY KEY,
         valor MEDIUMTEXT NOT NULL,
