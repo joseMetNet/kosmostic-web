@@ -270,6 +270,8 @@ function pagina_render(bool $editar = false): string {
         $h = preg_replace('#(<a href="\#faq"[^>]*>Preguntas</a>)#', '$1<a href="/blog/">Blog</a>', $h, 1);
         $h = str_replace('<section class="band faqsec" id="faq">', blog_bloque_inicio($art) . "\n" . '<section class="band faqsec" id="faq">', $h);
     }
+    // opiniones de visitantes que autorizaron publicarlas y que el equipo eligió mostrar
+    $h = str_replace("</div>\n<div class=\"gwidget rv\" id=\"greviews\"", opiniones_publicadas_html() . "</div>\n<div class=\"gwidget rv\" id=\"greviews\"", $h);
     // traducciones de lo editado y medición de Google Analytics
     $inyectar = $extra ? '<script>window.__I18N_EXTRA=' . json_en_script($extra) . ';</script>' . "\n" : '';
     $h = str_replace('<script src="i18n.js">', $inyectar . '<script src="i18n.js">', $h);
@@ -402,3 +404,19 @@ function seo_revision(array $a): array {
     return [$total, $pts];
 }
 function seo_puntaje(array $a): int { return seo_revision($a)[0]; }
+
+/* Tarjetas de las opiniones publicadas, con el mismo diseño de «Lo que dicen de nosotros» */
+function opiniones_publicadas_html(): string {
+    try { $filas = db()->query('SELECT nombre, cargo, mensaje, estrellas FROM opiniones WHERE publicada = 1 AND permiso = 1 AND archivado = 0 ORDER BY id DESC LIMIT 6')->fetchAll(); }
+    catch (Throwable $ex) { return ''; }
+    $h = '';
+    foreach ($filas as $r) {
+        $n = trim((string)$r['nombre']) ?: 'Cliente Kosmostic';
+        $pal = preg_split('/\s+/u', $n) ?: [$n];
+        $ini = mb_strtoupper(mb_substr($pal[0], 0, 1) . (isset($pal[1]) ? mb_substr($pal[1], 0, 1) : ''));
+        $est = (int)$r['estrellas'];
+        $h .= '<figure class="quote rv" style="margin:0" data-noi18n>' . ($est ? '<div class="stars" role="img" aria-label="' . $est . ' de 5 estrellas">' . str_repeat('★', $est) . '</div>' : '')
+            . '<blockquote>“' . e(trim((string)$r['mensaje'])) . '”</blockquote><figcaption><span class="ini">' . e($ini) . '</span><span><b>' . e($n) . '</b>' . e((string)$r['cargo']) . '</span></figcaption></figure>' . "\n";
+    }
+    return $h;
+}

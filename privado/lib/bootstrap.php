@@ -124,6 +124,10 @@ function kos_migrar(PDO $pdo): void {
         aviso VARCHAR(20) NULL,
         INDEX (creado), INDEX (leido, archivado)
     )$o");
+    // 30-dic: nombre para mostrar, permiso del visitante para publicarla y si el equipo decidió mostrarla en la página
+    $hay = $pdo->query("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'opiniones'")->fetchAll(PDO::FETCH_COLUMN);
+    foreach (['nombre' => 'VARCHAR(80) NULL', 'cargo' => 'VARCHAR(120) NULL', 'permiso' => 'TINYINT(1) NOT NULL DEFAULT 0', 'publicada' => 'TINYINT(1) NOT NULL DEFAULT 0'] as $col => $def)
+        if (!in_array($col, $hay, true)) $pdo->exec("ALTER TABLE opiniones ADD COLUMN $col $def");
     $pdo->exec("CREATE TABLE IF NOT EXISTS cache (
         clave VARCHAR(120) PRIMARY KEY,
         valor MEDIUMTEXT NOT NULL,
